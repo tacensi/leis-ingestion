@@ -5,7 +5,31 @@ Testes: tests/test_normaliza.py
 
 from __future__ import annotations
 
+import re
+
 from leis_ingestion.modelo import Jurisdicao
+
+# Tipo como aparece na fonte (em minúsculas, sem complemento entre parênteses)
+# → (tipo canônico, nível). Tipo novo na fonte = uma linha nova aqui.
+TIPOS: dict[str, tuple[str, str]] = {
+    # constitucional
+    "constituição federal": ("constituicao", "constitucional"),
+    "constituição estadual": ("constituicao", "constitucional"),
+    "emenda constitucional": ("emenda_constitucional", "constitucional"),
+    "lei orgânica": ("lei_organica", "constitucional"),
+    # legal
+    "lei complementar": ("lei_complementar", "legal"),
+    "lei ordinária": ("lei_ordinaria", "legal"),
+    "medida provisória": ("medida_provisoria", "legal"),
+    "decreto-lei": ("decreto_lei", "legal"),
+    # infralegal
+    "decreto": ("decreto", "infralegal"),
+    "resolução": ("resolucao", "infralegal"),
+    "portaria": ("portaria", "infralegal"),
+}
+
+# Complemento entre parênteses no fim: "Decreto (não numerado)" → " (não numerado)".
+COMPLEMENTO = re.compile(r"\s*\(.*\)\s*$")
 
 
 def normalizar_tipo(tipo_original: str) -> tuple[str, str]:
@@ -26,7 +50,10 @@ def normalizar_tipo(tipo_original: str) -> tuple[str, str]:
     Tipo desconhecido: `ValueError` com o tipo na mensagem, para aparecer no
     log e alguém acrescentar no mapeamento.
     """
-    raise NotImplementedError("normaliza.normalizar_tipo")
+    chave = COMPLEMENTO.sub("", tipo_original).strip().lower()
+    if chave not in TIPOS:
+        raise ValueError(f"tipo de norma desconhecido: {tipo_original!r} (acrescente em TIPOS)")
+    return TIPOS[chave]
 
 
 def jurisdicao_de(caminho: str, meta: dict) -> Jurisdicao:
@@ -42,4 +69,22 @@ def jurisdicao_de(caminho: str, meta: dict) -> Jurisdicao:
 
     A UF sai do caminho (o segundo pedaço).
     """
-    raise NotImplementedError("normaliza.jurisdicao_de")
+    pedacos = caminho.split("/")
+    pasta = pedacos[0]
+
+    if pasta == "estaduais":
+        uf = pedacos[1]
+        esfera = "distrital" if uf == "DF" else "estadual"
+        return Jurisdicao(esfera=esfera, uf=uf)
+
+    if pasta == "municipais":
+        # meta.get("chave") devolve None se a chave não existir, em vez de dar erro
+        # como meta["chave"].
+        return Jurisdicao(
+            esfera="municipal",
+            uf=pedacos[1],
+            municipio=meta.get("municipio"),
+            ibge=meta.get("codigo_ibge"),
+        )
+
+    return Jurisdicao(esfera="federal")
