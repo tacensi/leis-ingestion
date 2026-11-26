@@ -84,12 +84,21 @@ def cmd_ingerir(config: Config, args: argparse.Namespace) -> int:
 def cmd_avaliar(config: Config, args: argparse.Namespace) -> int:
     es = carga.cliente(config)
     consultas = avaliacao.carregar_consultas(args.consultas)
-    resultados = avaliacao.avaliar(es, config.indice, consultas, k=args.k)
+    resultados = avaliacao.avaliar(es, config.indice, consultas)
+
+    def linha(nome: str, valores: dict[str, float]) -> str:
+        return f"{nome:<32} " + "  ".join(f"{n}={v:.3f}" for n, v in valores.items())
+
     for r in resultados:
-        valores = "  ".join(f"{n}={v:.3f}" for n, v in r.metricas.items())
-        print(f"{r.consulta.id:<30} {valores}")
+        print(linha(f"{r.consulta.id} ({r.consulta.tipo})", r.metricas))
+    print()
+    por_tipo = avaliacao.resumo_por_tipo(resultados)
+    for tipo, medias_tipo in por_tipo.items():
+        print(linha(f"média {tipo}", medias_tipo))
     medias = avaliacao.resumo(resultados)
-    print("média:", "  ".join(f"{n}={v:.3f}" for n, v in medias.items()))
+    print(linha("MÉDIA GERAL", medias))
+    print(f"\nprincipal: {avaliacao.METRICA_PRINCIPAL} = {medias[avaliacao.METRICA_PRINCIPAL]:.3f}")
+
     if args.saida:
         args.saida.parent.mkdir(parents=True, exist_ok=True)
         args.saida.write_text(
@@ -97,10 +106,15 @@ def cmd_avaliar(config: Config, args: argparse.Namespace) -> int:
                 {
                     "data": date.today().isoformat(),
                     "indice": config.indice,
-                    "k": args.k,
                     "media": medias,
+                    "por_tipo": por_tipo,
                     "consultas": [
-                        {"id": r.consulta.id, "ranking": r.ranking, "metricas": r.metricas}
+                        {
+                            "id": r.consulta.id,
+                            "tipo": r.consulta.tipo,
+                            "ranking": r.ranking,
+                            "metricas": r.metricas,
+                        }
                         for r in resultados
                     ],
                 },
@@ -136,8 +150,10 @@ def construir_parser() -> argparse.ArgumentParser:
 
     a = sub.add_parser("avaliar", help="roda as consultas de avaliação e calcula as métricas")
     a.add_argument("--consultas", type=Path, default=Path("avaliacao/consultas.toml"))
-    a.add_argument("--k", type=int, default=10)
-    a.add_argument("--saida", type=Path, help="grava o resultado em JSON (ex.: avaliacao/resultados/v1.json)")
+    a.add_argument(
+        "--saida", type=Path,
+        help="grava rankings e métricas em JSON (ex.: avaliacao/resultados/v1.json)",
+    )
     return p
 
 

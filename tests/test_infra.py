@@ -94,13 +94,13 @@ def test_fonte_local_pelo_env(monkeypatch, tmp_path):
 
 
 def test_consultas_de_avaliacao_sao_validas():
+    """carregar_consultas já recusa tipo inválido, grau fora de 0–2 e consulta sem relevante."""
     consultas = carregar_consultas(RAIZ / "avaliacao" / "consultas.toml")
 
     assert consultas
     assert len({c.id for c in consultas}) == len(consultas)
     for c in consultas:
         assert c.texto and c.relevantes
-        assert all(r.startswith("br-cf-1988-") for r in c.relevantes)
 
 
 def test_consultas_apontam_para_artigos_do_gabarito():
@@ -110,7 +110,31 @@ def test_consultas_apontam_para_artigos_do_gabarito():
     ids = {f"br-cf-1988-{a['parte']}-art-{a['numero']}" for a in gabarito["artigos"]}
 
     for c in carregar_consultas(RAIZ / "avaliacao" / "consultas.toml"):
-        assert c.relevantes <= ids, c.id
+        assert set(c.graus) <= ids, c.id
+
+
+def test_consulta_invalida_e_recusada(tmp_path):
+    import pytest
+
+    base = '[[consultas]]\nid = "x"\ntexto = "x"\n'
+    casos = {
+        "tipo": base + 'tipo = "outro"\n[consultas.relevantes]\n"a" = 2\n',
+        "grau": base + 'tipo = "literal"\n[consultas.relevantes]\n"a" = 3\n',
+        "relevante": base + 'tipo = "literal"\n[consultas.relevantes]\n"a" = 0\n',
+    }
+    for esperado, conteudo in casos.items():
+        arquivo = tmp_path / f"{esperado}.toml"
+        arquivo.write_text(conteudo, encoding="utf-8")
+        with pytest.raises(ValueError, match=esperado):
+            carregar_consultas(arquivo)
+
+
+def test_relevantes_sao_os_de_grau_1_ou_mais():
+    from leis_ingestion.avaliacao import Consulta
+
+    c = Consulta(id="x", tipo="literal", texto="x", graus={"a": 2, "b": 1, "c": 0})
+
+    assert c.relevantes == {"a", "b"}
 
 
 def test_cli_tem_os_comandos():

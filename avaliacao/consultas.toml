@@ -1,47 +1,89 @@
 # Consultas de avaliação: o que alguém digitaria e quais artigos deveriam voltar.
 #
-# `relevantes` usa o _id do documento: <norma>-<parte>-art-<número>.
-# Julgamento binário: o artigo responde à pergunta ou não.
+# Cada consulta tem:
+#   id      identificador estável (não muda depois de medido)
+#   tipo    literal   — usa termos que estão no texto da CF
+#           parafrase — o mesmo conceito com outras palavras
+#           pergunta  — linguagem comum, objetiva
+#           tema      — assunto espalhado por vários artigos
+#   texto   a consulta
+#   relevantes  _id do documento → grau
+#           2 = responde diretamente
+#           1 = relacionado, complementa
+#           0 = julgado e irrelevante (para não ser julgado de novo)
+#           artigo não listado = não julgado, conta como irrelevante
 #
-# Estas são sementes. A meta da v1 é chegar a 20–30 consultas variadas:
-# termos exatos do texto, sinônimos que o texto não usa ("salário de férias"),
-# perguntas em linguagem comum ("quantos anos para ser presidente") e temas que
-# aparecem em vários artigos. As mesmas consultas medem a v2 (semântica), então
-# não mude uma consulta depois de medir: acrescente outra.
+# Processo (ver nota "PoC — Ingestão das constituições"):
+#   1. Escreva as consultas antes de rodar qualquer busca.
+#   2. Julgue procurando no texto da CF, não nos resultados do BM25.
+#   3. Rode o avaliar; artigo relevante esquecido que aparecer no top 10 entra
+#      no julgamento com o comentário "# pool vN".
+#   4. Consulta medida não muda mais: se estiver ruim, crie outra.
 #
-# `uv run leis-ingestion avaliar --saida avaliacao/resultados/v1.json`
+# Meta da v1: 24 consultas, 6 de cada tipo.
+#
+#   uv run leis-ingestion avaliar --saida avaliacao/resultados/v1.json
+#
+# As 7 abaixo são sementes julgadas pelo Claude a partir dos termos no texto da
+# CF. Revisar os graus antes de medir a v1.
 
 [[consultas]]
 id = "direito-de-greve"
+tipo = "literal"
 texto = "direito de greve"
-relevantes = ["br-cf-1988-permanente-art-9", "br-cf-1988-permanente-art-37"]
+[consultas.relevantes]
+"br-cf-1988-permanente-art-9" = 2    # direito de greve dos trabalhadores
+"br-cf-1988-permanente-art-37" = 1   # VII: greve do servidor público
+"br-cf-1988-permanente-art-114" = 1  # competência da Justiça do Trabalho para greve
+"br-cf-1988-permanente-art-142" = 1  # militares: proibição de greve
 
 [[consultas]]
 id = "ferias-remuneradas"
+tipo = "literal"
 texto = "férias anuais remuneradas"
-relevantes = ["br-cf-1988-permanente-art-7"]
+[consultas.relevantes]
+"br-cf-1988-permanente-art-7" = 2    # XVII: férias com um terço a mais
+"br-cf-1988-permanente-art-93" = 0   # férias coletivas nos tribunais
+"br-cf-1988-permanente-art-96" = 0   # férias dos membros dos tribunais
 
 [[consultas]]
 id = "mandado-de-seguranca"
+tipo = "literal"
 texto = "mandado de segurança"
-relevantes = ["br-cf-1988-permanente-art-5"]
+[consultas.relevantes]
+"br-cf-1988-permanente-art-5" = 2    # LXIX e LXX: o direito
+"br-cf-1988-permanente-art-102" = 1  # competência do STF
+"br-cf-1988-permanente-art-105" = 1  # competência do STJ
+"br-cf-1988-permanente-art-108" = 1  # competência dos TRFs
+"br-cf-1988-permanente-art-109" = 1  # competência dos juízes federais
+"br-cf-1988-permanente-art-114" = 1  # competência da Justiça do Trabalho
+"br-cf-1988-permanente-art-121" = 1  # Justiça Eleitoral
 
 [[consultas]]
 id = "idade-minima-presidente"
+tipo = "pergunta"
 texto = "idade mínima para ser presidente da república"
-relevantes = ["br-cf-1988-permanente-art-14"]
+[consultas.relevantes]
+"br-cf-1988-permanente-art-14" = 2   # § 3º, VI, a: trinta e cinco anos
 
 [[consultas]]
 id = "inviolabilidade-domicilio"
+tipo = "literal"
 texto = "a casa é asilo inviolável do indivíduo"
-relevantes = ["br-cf-1988-permanente-art-5"]
+[consultas.relevantes]
+"br-cf-1988-permanente-art-5" = 2    # XI
 
 [[consultas]]
 id = "grandes-fortunas"
+tipo = "literal"
 texto = "imposto sobre grandes fortunas"
-relevantes = ["br-cf-1988-permanente-art-153"]
+[consultas.relevantes]
+"br-cf-1988-permanente-art-153" = 2  # VII
 
 [[consultas]]
 id = "licenca-paternidade"
+tipo = "literal"
 texto = "licença-paternidade"
-relevantes = ["br-cf-1988-permanente-art-7", "br-cf-1988-adct-art-10"]
+[consultas.relevantes]
+"br-cf-1988-permanente-art-7" = 2    # XIX
+"br-cf-1988-adct-art-10" = 2         # § 1º: cinco dias até a lei regulamentar
