@@ -7,6 +7,10 @@ from __future__ import annotations
 
 from typing import Any
 
+import yaml
+
+DELIMITADOR = "---"
+
 
 def separar(texto: str) -> tuple[dict[str, Any], str]:
     """Devolve (metadados, corpo).
@@ -28,4 +32,16 @@ def separar(texto: str) -> tuple[dict[str, Any], str]:
     - Cabeçalho vazio (`---` seguido de `---`): `({}, corpo)`.
     - Cabeçalho aberto e nunca fechado: `ValueError`.
     """
-    raise NotImplementedError("frontmatter.separar")
+    linhas = texto.split("\n")
+
+    if linhas[0].strip() != DELIMITADOR:
+        return {}, texto
+
+    for i, linha in enumerate(linhas[1:], start=1):
+        if linha.strip() == DELIMITADOR:
+            cabecalho = "\n".join(linhas[1:i])
+            corpo = "\n".join(linhas[i + 1 :])
+            metadados = yaml.safe_load(cabecalho) or {}
+            return metadados, corpo
+
+    raise ValueError("cabeçalho YAML aberto com '---' e nunca fechado")
