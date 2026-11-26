@@ -1,0 +1,32 @@
+[project]
+name = "leis-ingestion"
+version = "0.1.0"
+description = "Ingestão reproduzível das constituições brasileiras no Elasticsearch, a partir de fontes versionadas."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "elasticsearch>=9.0,<10",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+leis-ingestion = "leis_ingestion.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "dados: precisa das fontes baixadas (uv run leis-ingestion baixar)",
+]

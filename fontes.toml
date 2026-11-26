@@ -1,0 +1,28 @@
+# Fontes de dados da ingestão.
+#
+# Cada fonte fica travada num commit, como um submódulo, mas o download só traz
+# o necessário (`uv run leis-ingestion baixar`). Para atualizar uma fonte, troque
+# o `commit` num commit deste repositório e rode os testes de novo.
+#
+# Quem já tem a fonte clonada pode apontar o diretório no .env
+# (LEIS_FONTE_CTRESB_LEIS=/caminho/do/clone) e pular o download.
+
+[fontes.ctresb-leis]
+repo = "https://github.com/ctresb/leis"
+commit = "c9f21b4ab11aa0d7ca6fe861d75028e94219c2d6"  # 2026-11-02
+
+# Sparse checkout em modo cone: os arquivos da raiz sempre vêm; cada diretório
+# listado aqui vem inteiro. v3 em diante: "estaduais/SP/constituicao" etc.
+diretorios = []
+
+# Arquivos ingeridos, relativos à raiz da fonte. Aceita glob.
+arquivos = ["constituicao.md"]
+
+# Metadados para arquivos sem cabeçalho YAML. Valem por cima do cabeçalho,
+# quando houver.
+[fontes.ctresb-leis.metadados."constituicao.md"]
+id = "br-cf-1988"
+titulo = "Constituição da República Federativa do Brasil de 1988"
+tipo = "Constituição Federal"
+data = 1988-10-05
+fonte = "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"

@@ -1,0 +1,17 @@
+# segredos
+.env
+
+# dados baixados e gerados (vêm do fontes.toml; não vão para o git)
+dados/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# instruções pessoais do Claude Code
+CLAUDE.local.md

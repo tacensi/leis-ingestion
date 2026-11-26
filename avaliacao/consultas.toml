@@ -1,0 +1,47 @@
+# Consultas de avaliação: o que alguém digitaria e quais artigos deveriam voltar.
+#
+# `relevantes` usa o _id do documento: <norma>-<parte>-art-<número>.
+# Julgamento binário: o artigo responde à pergunta ou não.
+#
+# Estas são sementes. A meta da v1 é chegar a 20–30 consultas variadas:
+# termos exatos do texto, sinônimos que o texto não usa ("salário de férias"),
+# perguntas em linguagem comum ("quantos anos para ser presidente") e temas que
+# aparecem em vários artigos. As mesmas consultas medem a v2 (semântica), então
+# não mude uma consulta depois de medir: acrescente outra.
+#
+# `uv run leis-ingestion avaliar --saida avaliacao/resultados/v1.json`
+
+[[consultas]]
+id = "direito-de-greve"
+texto = "direito de greve"
+relevantes = ["br-cf-1988-permanente-art-9", "br-cf-1988-permanente-art-37"]
+
+[[consultas]]
+id = "ferias-remuneradas"
+texto = "férias anuais remuneradas"
+relevantes = ["br-cf-1988-permanente-art-7"]
+
+[[consultas]]
+id = "mandado-de-seguranca"
+texto = "mandado de segurança"
+relevantes = ["br-cf-1988-permanente-art-5"]
+
+[[consultas]]
+id = "idade-minima-presidente"
+texto = "idade mínima para ser presidente da república"
+relevantes = ["br-cf-1988-permanente-art-14"]
+
+[[consultas]]
+id = "inviolabilidade-domicilio"
+texto = "a casa é asilo inviolável do indivíduo"
+relevantes = ["br-cf-1988-permanente-art-5"]
+
+[[consultas]]
+id = "grandes-fortunas"
+texto = "imposto sobre grandes fortunas"
+relevantes = ["br-cf-1988-permanente-art-153"]
+
+[[consultas]]
+id = "licenca-paternidade"
+texto = "licença-paternidade"
+relevantes = ["br-cf-1988-permanente-art-7", "br-cf-1988-adct-art-10"]

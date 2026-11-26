@@ -1,0 +1,16 @@
+name: testes
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: baixar fontes (commit travado no fontes.toml)
+        run: uv run leis-ingestion baixar
+      - run: uv run pytest

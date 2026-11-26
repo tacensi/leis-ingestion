@@ -1,0 +1,2130 @@
+{
+ "fonte": "normas.leg.br (CC BY 4.0)",
+ "gerado_em": "2026-11-26",
+ "dateModified": {
+  "permanente": "2026-10-16",
+  "adct": "2025-09-09"
+ },
+ "artigos": [
+  {
+   "parte": "permanente",
+   "numero": "1",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "2",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "3",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "4",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "5",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "6",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "7",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "8",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "9",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "10",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "11",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "12",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "13",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "14",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "15",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "16",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "17",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "18",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "19",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "20",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "21",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "22",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "23",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "24",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "25",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "26",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "27",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "28",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "29",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "29-A",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "30",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "31",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "32",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "33",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "34",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "35",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "36",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "37",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "38",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "39",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "40",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "41",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "42",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "43",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "44",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "45",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "46",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "47",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "48",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "49",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "50",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "51",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "52",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "53",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "54",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "55",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "56",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "57",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "58",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "59",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "60",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "61",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "62",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "63",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "64",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "65",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "66",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "67",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "68",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "69",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "70",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "71",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "72",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "73",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "74",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "75",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "76",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "77",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "78",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "79",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "80",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "81",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "82",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "83",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "84",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "85",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "86",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "87",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "88",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "89",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "90",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "91",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "92",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "93",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "94",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "95",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "96",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "97",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "98",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "99",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "100",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "101",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "102",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "103",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "103-A",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "103-B",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "104",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "105",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "106",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "107",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "108",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "109",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "110",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "111",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "111-A",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "112",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "113",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "114",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "115",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "116",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "117",
+   "revogado": true
+  },
+  {
+   "parte": "permanente",
+   "numero": "118",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "119",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "120",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "121",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "122",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "123",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "124",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "125",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "126",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "127",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "128",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "129",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "130",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "130-A",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "131",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "132",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "133",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "134",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "135",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "136",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "137",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "138",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "139",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "140",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "141",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "142",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "143",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "144",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "145",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "146",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "146-A",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "147",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "148",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "149",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "149-A",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "149-B",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "149-C",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "150",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "151",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "152",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "153",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "154",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "155",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "156",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "156-A",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "156-B",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "157",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "158",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "159",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "159-A",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "160",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "161",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "162",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "163",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "163-A",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "164",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "164-A",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "165",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "166",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "166-A",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "167",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "167-A",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "167-B",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "167-C",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "167-D",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "167-E",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "167-F",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "167-G",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "168",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "169",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "170",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "171",
+   "revogado": true
+  },
+  {
+   "parte": "permanente",
+   "numero": "172",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "173",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "174",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "175",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "176",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "177",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "178",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "179",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "180",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "181",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "182",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "183",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "184",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "185",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "186",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "187",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "188",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "189",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "190",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "191",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "192",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "193",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "194",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "195",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "196",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "197",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "198",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "199",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "200",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "201",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "202",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "203",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "204",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "205",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "206",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "207",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "208",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "209",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "210",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "211",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "212",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "212-A",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "213",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "214",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "215",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "216",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "216-A",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "217",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "218",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "219",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "219-A",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "219-B",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "220",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "221",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "222",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "223",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "224",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "225",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "226",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "227",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "228",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "229",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "230",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "231",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "232",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "233",
+   "revogado": true
+  },
+  {
+   "parte": "permanente",
+   "numero": "234",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "235",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "236",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "237",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "238",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "239",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "240",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "241",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "242",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "243",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "244",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "245",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "246",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "247",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "248",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "249",
+   "revogado": false
+  },
+  {
+   "parte": "permanente",
+   "numero": "250",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "1",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "2",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "3",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "4",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "5",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "6",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "7",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "8",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "9",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "10",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "11",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "12",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "13",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "14",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "15",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "16",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "17",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "18",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "18-A",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "19",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "20",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "21",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "22",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "23",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "24",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "25",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "26",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "27",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "28",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "29",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "30",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "31",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "32",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "33",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "34",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "35",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "36",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "37",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "38",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "39",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "40",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "41",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "42",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "43",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "44",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "45",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "46",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "47",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "48",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "49",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "50",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "51",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "52",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "53",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "54",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "54-A",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "55",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "56",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "57",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "58",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "59",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "60",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "60-A",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "61",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "62",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "63",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "64",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "65",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "66",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "67",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "68",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "69",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "70",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "71",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "72",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "73",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "74",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "75",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "76",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "76-A",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "76-B",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "77",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "78",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "79",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "80",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "81",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "82",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "83",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "84",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "85",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "86",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "87",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "88",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "89",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "90",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "91",
+   "revogado": true
+  },
+  {
+   "parte": "adct",
+   "numero": "92",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "92-A",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "92-B",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "93",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "94",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "95",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "96",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "97",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "98",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "99",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "100",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "101",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "102",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "103",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "104",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "105",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "106",
+   "revogado": true
+  },
+  {
+   "parte": "adct",
+   "numero": "107",
+   "revogado": true
+  },
+  {
+   "parte": "adct",
+   "numero": "107-A",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "108",
+   "revogado": true
+  },
+  {
+   "parte": "adct",
+   "numero": "109",
+   "revogado": true
+  },
+  {
+   "parte": "adct",
+   "numero": "110",
+   "revogado": true
+  },
+  {
+   "parte": "adct",
+   "numero": "111",
+   "revogado": true
+  },
+  {
+   "parte": "adct",
+   "numero": "111-A",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "112",
+   "revogado": true
+  },
+  {
+   "parte": "adct",
+   "numero": "113",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "114",
+   "revogado": true
+  },
+  {
+   "parte": "adct",
+   "numero": "115",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "116",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "116-A",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "117",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "118",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "119",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "120",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "121",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "122",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "123",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "124",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "125",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "126",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "127",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "128",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "129",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "130",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "131",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "132",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "133",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "134",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "135",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "136",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "137",
+   "revogado": false
+  },
+  {
+   "parte": "adct",
+   "numero": "138",
+   "revogado": false
+  }
+ ]
+}
