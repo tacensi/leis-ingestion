@@ -5,7 +5,13 @@
 #   tipo    literal   — usa termos que estão no texto da CF
 #           parafrase — o mesmo conceito com outras palavras
 #           pergunta  — linguagem comum, objetiva
-#           tema      — assunto espalhado por vários artigos
+#           tema      — assunto espalhado por vários artigos. Grau 1 só se o
+#                       artigo trata do assunto; menção de passagem é 0 (com
+#                       mais de 10 relevantes, o recall@10 tem teto abaixo de 1)
+#           Desempate entre parafrase e pergunta: o que conta é o vocabulário,
+#           não a forma. Palavras-chave ausentes do artigo que responde →
+#           parafrase, mesmo escrita como pergunta. Forma de pergunta com as
+#           palavras-chave presentes na CF → pergunta.
 #   texto   a consulta
 #   relevantes  _id do documento → grau
 #           2 = responde diretamente
@@ -24,8 +30,10 @@
 #
 #   uv run leis-ingestion avaliar --saida avaliacao/resultados/v1.json
 #
-# As 7 abaixo são sementes julgadas pelo Claude a partir dos termos no texto da
-# CF. Revisar os graus antes de medir a v1.
+# Sementes julgadas pelo Claude a partir dos termos no texto da CF (revisar os
+# graus antes de medir a v1): direito-de-greve, ferias-remuneradas,
+# mandado-de-seguranca, idade-minima-presidente, grandes-fortunas e
+# licenca-paternidade.
 
 [[consultas]]
 id = "direito-de-greve"
@@ -67,11 +75,14 @@ texto = "idade mínima para ser presidente da república"
 "br-cf-1988-permanente-art-14" = 2   # § 3º, VI, a: trinta e cinco anos
 
 [[consultas]]
-id = "inviolabilidade-domicilio"
+id = "saude-estrangeiros"
 tipo = "literal"
-texto = "a casa é asilo inviolável do indivíduo"
+texto = "acesso a saude pra estrangeiros"
 [consultas.relevantes]
-"br-cf-1988-permanente-art-5" = 2    # XI
+"br-cf-1988-permanente-art-196" = 2  # saúde é direito de todos, acesso universal e igualitário
+"br-cf-1988-permanente-art-5" = 1    # caput: igualdade aos estrangeiros residentes
+"br-cf-1988-permanente-art-6" = 1    # saúde como direito social
+"br-cf-1988-permanente-art-198" = 1  # SUS, atendimento integral
 
 [[consultas]]
 id = "grandes-fortunas"
@@ -87,3 +98,205 @@ texto = "licença-paternidade"
 [consultas.relevantes]
 "br-cf-1988-permanente-art-7" = 2    # XIX
 "br-cf-1988-adct-art-10" = 2         # § 1º: cinco dias até a lei regulamentar
+
+[[consultas]]
+id = "preservacao-meio-ambiente"
+tipo = "tema"
+texto = "preservação do meio ambiente"
+[consultas.relevantes]
+"br-cf-1988-permanente-art-225" = 2  # capítulo "Do Meio Ambiente": direito e dever de preservar
+"br-cf-1988-permanente-art-5" = 1    # LXXIII: ação popular contra ato lesivo ao meio ambiente
+"br-cf-1988-permanente-art-23" = 1   # VI e VII: competência comum, proteger o meio ambiente e florestas
+"br-cf-1988-permanente-art-24" = 1   # VI e VIII: legislar sobre proteção e responsabilidade por dano
+"br-cf-1988-permanente-art-129" = 1  # III: Ministério Público, ação civil pública
+"br-cf-1988-permanente-art-170" = 1  # VI: defesa do meio ambiente na ordem econômica
+"br-cf-1988-permanente-art-186" = 1  # II: função social da propriedade rural
+"br-cf-1988-permanente-art-145" = 0  # menção de passagem (tributos)
+"br-cf-1988-permanente-art-153" = 0  # menção de passagem (tributos)
+"br-cf-1988-permanente-art-174" = 0  # menção de passagem (garimpo)
+"br-cf-1988-permanente-art-200" = 0  # menção de passagem (SUS)
+"br-cf-1988-permanente-art-220" = 0  # menção de passagem (comunicação)
+"br-cf-1988-permanente-art-224" = 0  # menção de passagem (comunicação)
+
+[[consultas]]
+id = "punicao-poluir-rio"
+tipo = "parafrase"
+texto = "quem pode ser punido por poluir um rio?"
+[consultas.relevantes]
+"br-cf-1988-permanente-art-225" = 2  # § 3º: sanções penais e administrativas a pessoas físicas ou jurídicas
+"br-cf-1988-permanente-art-24" = 1   # VIII: legislar sobre responsabilidade por dano ambiental
+"br-cf-1988-permanente-art-23" = 1   # VI: competência comum para combater a poluição
+"br-cf-1988-permanente-art-129" = 1  # III: Ministério Público, ação civil pública
+
+[[consultas]]
+id = "ferias-sem-um-ano"
+tipo = "pergunta"
+texto = "posso tirar férias sem ter um ano trabalhado"
+# O período aquisitivo de 12 meses está na CLT (art. 130), não na CF. O art. 7º
+# é o melhor dispositivo do corpus; a geração deve dizer que a CF não trata disso.
+[consultas.relevantes]
+"br-cf-1988-permanente-art-7" = 2    # XVII: férias anuais remuneradas
+"br-cf-1988-permanente-art-39" = 1   # § 3º: estende o XVII aos servidores públicos
+"br-cf-1988-permanente-art-142" = 1  # § 3º, VIII: estende o XVII aos militares
+"br-cf-1988-permanente-art-93" = 0   # férias nos tribunais, outro assunto
+"br-cf-1988-permanente-art-96" = 0   # férias dos juízes, outro assunto
+
+[[consultas]]
+id = "aborto-defeito-congenito"
+tipo = "parafrase"
+texto = "é permitido abortar um feto com defeito congenito"
+# A CF não trata de aborto: as hipóteses legais estão no Código Penal (art. 128)
+# e na ADPF 54 do STF (anencefalia, 2012). Na CF só há os fundamentos do debate,
+# por isso nenhum grau 2. A geração deve dizer que a resposta está fora da CF.
+[consultas.relevantes]
+"br-cf-1988-permanente-art-5" = 1    # caput: inviolabilidade do direito à vida
+"br-cf-1988-permanente-art-226" = 1  # § 7º: planejamento familiar, dignidade da pessoa humana
+"br-cf-1988-permanente-art-7" = 0    # XVIII: licença à gestante, outro assunto
+"br-cf-1988-permanente-art-201" = 0  # II: proteção previdenciária à gestante, outro assunto
+"br-cf-1988-adct-art-10" = 0         # II, b: estabilidade da gestante, outro assunto
+
+[[consultas]]
+id = "mentir-para-nao-se-incriminar"
+tipo = "parafrase"
+texto = "posso mentir no tribunal pra não me incriminar?"
+# A CF garante o silêncio, não a mentira; que o réu não comete crime ao mentir
+# no próprio interrogatório é matéria penal. O núcleo (não produzir prova contra
+# si) está no art. 5º.
+[consultas.relevantes]
+"br-cf-1988-permanente-art-5" = 2    # LXIII: direito de permanecer calado; LV: ampla defesa
+
+[[consultas]]
+id = "nascido-no-exterior-presidente"
+tipo = "pergunta"
+texto = "brasileiro nascido fora do pais pode ser presidente"
+[consultas.relevantes]
+"br-cf-1988-permanente-art-12" = 2   # I, c: nato nascido no exterior; § 3º, I: presidente só nato
+"br-cf-1988-permanente-art-14" = 1   # § 3º, I: nacionalidade como condição de elegibilidade
+
+[[consultas]]
+id = "moradia-por-tempo-de-ocupacao"
+tipo = "parafrase"
+texto = "direito de moradia por tempo de ocupação"
+# Usucapião descrito com palavras leigas; "ocupação" aparece na CF com outros
+# sentidos (solo urbano, terras indígenas, ocupação profissional).
+[consultas.relevantes]
+"br-cf-1988-permanente-art-183" = 2  # usucapião urbano: cinco anos, moradia
+"br-cf-1988-permanente-art-191" = 2  # usucapião rural: cinco anos, moradia e trabalho
+"br-cf-1988-permanente-art-6" = 1    # moradia como direito social
+"br-cf-1988-permanente-art-30" = 0   # VIII: ocupação do solo urbano, outro sentido
+"br-cf-1988-permanente-art-231" = 0  # § 6º: ocupação de terras indígenas, outro sentido
+
+[[consultas]]
+id = "impedido-de-ir-e-vir"
+tipo = "parafrase"
+texto = "posso ser impedido de ir e vir?"
+# "Ir e vir" não aparece na CF, que fala em "locomoção".
+[consultas.relevantes]
+"br-cf-1988-permanente-art-5" = 2    # XV: livre locomoção; LXVIII: habeas corpus
+
+[[consultas]]
+id = "escola-publica-mensalidade"
+tipo = "parafrase"
+texto = "a escola do governo pode cobrar mensalidade?"
+# A CF fala em "ensino público" e "estabelecimentos oficiais".
+[consultas.relevantes]
+"br-cf-1988-permanente-art-206" = 2  # IV: gratuidade do ensino público em estabelecimentos oficiais
+"br-cf-1988-permanente-art-208" = 1  # I e II: educação básica obrigatória e gratuita, ensino médio gratuito
+"br-cf-1988-permanente-art-205" = 1  # educação, direito de todos e dever do Estado
+
+[[consultas]]
+id = "protecao-aos-idosos"
+tipo = "tema"
+texto = "proteção aos idosos"
+[consultas.relevantes]
+"br-cf-1988-permanente-art-230" = 2  # dever de amparar as pessoas idosas; § 2º transporte gratuito
+"br-cf-1988-permanente-art-229" = 2  # filhos maiores devem ajudar e amparar os pais na velhice
+"br-cf-1988-permanente-art-203" = 1  # I e V: assistência social na velhice, benefício ao idoso
+"br-cf-1988-permanente-art-201" = 1  # I: previdência por idade avançada
+"br-cf-1988-permanente-art-14" = 1   # § 1º, II, b: voto facultativo aos maiores de setenta anos
+"br-cf-1988-permanente-art-77" = 0   # § 5º: desempate pelo mais idoso, outro assunto
+
+[[consultas]]
+id = "servico-militar"
+tipo = "tema"
+texto = "serviço militar"
+# Teste de verdade: os arts. 5º e 15 tratam do assunto sem a expressão "serviço militar".
+[consultas.relevantes]
+"br-cf-1988-permanente-art-143" = 2    # obrigatório; § 1º serviço alternativo; § 2º isenções
+"br-cf-1988-permanente-art-5" = 1      # VIII: escusa de consciência, prestação alternativa
+"br-cf-1988-permanente-art-15" = 1     # IV: perda ou suspensão de direitos políticos por recusa
+"br-cf-1988-permanente-art-14" = 1     # § 2º: conscritos não se alistam como eleitores
+"br-cf-1988-permanente-art-142" = 0    # Forças Armadas e carreira militar, outro assunto
+"br-cf-1988-permanente-art-201" = 0    # § 9º-A: tempo de serviço militar na aposentadoria, de passagem
+"br-cf-1988-permanente-art-167-A" = 0  # menção orçamentária, de passagem
+
+[[consultas]]
+id = "punido-por-algo-que-nao-era-crime"
+tipo = "pergunta"
+texto = "posso ser punido por algo que não era crime quando fiz?"
+[consultas.relevantes]
+"br-cf-1988-permanente-art-5" = 2    # XXXIX: não há crime sem lei anterior; XL: lei penal não retroage
+
+[[consultas]]
+id = "preso-pode-votar"
+tipo = "parafrase"
+texto = "preso pode votar?"
+# O art. 15 não usa "preso" nem "votar": fala em "condenação criminal transitada
+# em julgado" e "direitos políticos". O preso provisório mantém o voto.
+[consultas.relevantes]
+"br-cf-1988-permanente-art-15" = 2   # III: suspensão dos direitos políticos por condenação definitiva
+"br-cf-1988-permanente-art-14" = 1   # alistamento eleitoral e voto obrigatório
+"br-cf-1988-permanente-art-5" = 1    # LVII: presunção de inocência
+
+[[consultas]]
+id = "lei-municipal-contra-estadual"
+tipo = "pergunta"
+texto = "uma lei municipal pode ir contra uma lei estadual?"
+# Não há hierarquia entre lei municipal e estadual: decide a competência.
+[consultas.relevantes]
+"br-cf-1988-permanente-art-30" = 2   # I: interesse local; II: suplementar a legislação estadual
+"br-cf-1988-permanente-art-25" = 1   # § 1º: competências reservadas aos estados
+"br-cf-1988-permanente-art-29" = 1   # lei orgânica municipal respeita a Constituição estadual
+"br-cf-1988-permanente-art-24" = 1   # competência concorrente, normas gerais e suplementares
+"br-cf-1988-permanente-art-18" = 1   # autonomia dos entes federativos
+
+[[consultas]]
+id = "votar-menor-de-18"
+tipo = "pergunta"
+texto = "posso votar com menos de 18 anos?"
+# A CF escreve "dezoito" por extenso; o BM25 não liga "18" a "dezoito".
+[consultas.relevantes]
+"br-cf-1988-permanente-art-14" = 2   # § 1º, II, c: voto facultativo entre dezesseis e dezoito anos
+
+[[consultas]]
+id = "terras-indigenas"
+tipo = "tema"
+texto = "terras indígenas"
+[consultas.relevantes]
+"br-cf-1988-permanente-art-231" = 2  # direitos originários sobre as terras, posse e usufruto
+"br-cf-1988-permanente-art-20" = 1   # XI: terras tradicionalmente ocupadas são bens da União
+"br-cf-1988-permanente-art-49" = 1   # XVI: Congresso autoriza exploração de recursos em terras indígenas
+"br-cf-1988-permanente-art-176" = 1  # § 1º: mineração em terras indígenas depende de lei
+"br-cf-1988-adct-art-67" = 1         # prazo de cinco anos para a demarcação
+"br-cf-1988-permanente-art-22" = 0   # XIV: populações indígenas em geral
+"br-cf-1988-permanente-art-109" = 0  # XI: disputa sobre direitos indígenas (fronteira; não fala de terras)
+"br-cf-1988-permanente-art-129" = 0  # V: Ministério Público, interesses indígenas em geral
+"br-cf-1988-permanente-art-232" = 0  # ida a juízo, indígenas em geral
+"br-cf-1988-permanente-art-210" = 0  # § 2º: línguas indígenas no ensino
+"br-cf-1988-permanente-art-215" = 0  # § 1º: culturas indígenas
+
+[[consultas]]
+id = "orcamento-federal-saude"
+tipo = "tema"
+texto = "orçamento federal para a saúde"
+[consultas.relevantes]
+"br-cf-1988-permanente-art-198" = 2  # § 2º, I: União aplica no mínimo 15% da receita corrente líquida; § 3º
+"br-cf-1988-permanente-art-166" = 1  # §§ 9º e 10: emendas individuais com parcela obrigatória para a saúde
+"br-cf-1988-permanente-art-195" = 1  # financiamento da seguridade social pelos orçamentos
+"br-cf-1988-permanente-art-167" = 1  # IV: vinculação de impostos à saúde como exceção
+"br-cf-1988-adct-art-77" = 1         # recursos mínimos para a saúde até 2004 (histórico)
+"br-cf-1988-permanente-art-165" = 0  # orçamento em geral, sem saúde
+"br-cf-1988-permanente-art-34" = 0   # intervenção em estados por não aplicar o mínimo
+"br-cf-1988-permanente-art-35" = 0   # intervenção em municípios por não aplicar o mínimo
+"br-cf-1988-adct-art-76-A" = 0       # desvinculação de receitas dos estados
+"br-cf-1988-adct-art-76-B" = 0       # desvinculação de receitas dos municípios
