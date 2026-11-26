@@ -3,12 +3,15 @@
 Testes: tests/test_parser.py (unidade, com tests/fixtures/cf_trecho.md) e
 tests/test_gabarito_cf.py (a CF inteira contra o gabarito do normas.leg.br).
 
-Sugestão de ordem: normalizar_numero → limpar_markdown → separar_notas →
-eh_revogado → parsear_constituicao. As quatro primeiras são funções pequenas e
-puras; a última usa todas elas.
+As quatro primeiras funções são pequenas e puras (recebem texto, devolvem
+texto); parsear_constituicao usa todas elas.
 """
 
 from __future__ import annotations
+
+import re
+import unicodedata
+from dataclasses import dataclass, field
 
 from leis_ingestion.modelo import Dispositivo
 
@@ -31,6 +34,41 @@ PREFIXOS_NOTA = (
     "Transformado",
 )
 
+# --- expressões regulares ------------------------------------------------------
+#
+# Compiladas uma vez, no carregamento do módulo. O prefixo r"..." (string crua)
+# evita ter que dobrar as barras invertidas.
+
+# Rótulo do artigo: "Art. 5º", "Art. 1º.", "Art. 37-A.", "Artigo 1° -".
+#   Art(?:igo)?\.?   "Art", "Art." ou "Artigo"  ((?:...) agrupa sem capturar)
+#   (\d+)            o número                  (grupo 1)
+#   [º°]?            ordinal opcional, com os dois símbolos usados nas fontes
+#   (-[A-Z])?        sufixo opcional: "-A"     (grupo 2)
+#   [.\-–]?          pontuação opcional no fim: ".", "-" ou "–"
+ROTULO_ARTIGO = re.compile(r"^Art(?:igo)?\.?\s*(\d+)\s*[º°]?\s*(-[A-Z])?\s*[.\-–]?\s*$")
+
+# Linha que abre um artigo: o rótulo em negrito no começo. "**Art. 5º** Todos..."
+LINHA_ARTIGO = re.compile(r"^\*\*(Art(?:igo)?\.?\s*\d+[^*]*)\*\*")
+
+# Heading markdown: um a seis "#", espaço, texto.
+LINHA_HEADING = re.compile(r"^#{1,6}\s+(.*\S)\s*$")
+
+# Link markdown: [texto](url) → grupo 1 é o texto.
+LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+
+# Itálico com um asterisco de cada lado, sem pegar asteriscos soltos.
+ITALICO = re.compile(r"(?<!\w)\*(\S(?:.*?\S)?)\*(?!\w)")
+
+# Anotação: "(" + um dos prefixos + qualquer coisa sem parênteses + ")".
+# re.escape protege caracteres especiais dos prefixos; re.IGNORECASE ignora caixa.
+NOTA = re.compile(
+    r"\(\s*((?:" + "|".join(re.escape(p) for p in PREFIXOS_NOTA) + r")[^()]*)\)",
+    re.IGNORECASE,
+)
+
+
+# --- funções pequenas -------------------------------------------------------------
+
 
 def normalizar_numero(rotulo: str) -> str:
     """Rótulo do artigo, já sem os `**`, → número normalizado.
@@ -44,7 +82,11 @@ def normalizar_numero(rotulo: str) -> str:
     Qualquer coisa que não seja rótulo de artigo ("Parágrafo único.", "§ 1º"):
     `ValueError`.
     """
-    raise NotImplementedError("parser.normalizar_numero")
+    m = ROTULO_ARTIGO.match(rotulo.strip())
+    if m is None:
+        raise ValueError(f"não é rótulo de artigo: {rotulo!r}")
+    numero, sufixo = m.group(1), m.group(2)
+    return numero + (sufixo or "")
 
 
 def limpar_markdown(texto: str) -> str:
@@ -58,7 +100,10 @@ def limpar_markdown(texto: str) -> str:
     Também tira espaços nas pontas (o markdown usa dois espaços no fim da linha
     como quebra).
     """
-    raise NotImplementedError("parser.limpar_markdown")
+    texto = LINK.sub(r"\1", texto)
+    texto = texto.replace("**", "")
+    texto = ITALICO.sub(r"\1", texto)
+    return texto.strip()
 
 
 def separar_notas(texto: str) -> tuple[str, list[str]]:
@@ -76,7 +121,11 @@ def separar_notas(texto: str) -> tuple[str, list[str]]:
 
     O texto devolvido não tem espaços duplicados nem nas pontas.
     """
-    raise NotImplementedError("parser.separar_notas")
+    notas = [m.group(1).strip() for m in NOTA.finditer(texto)]
+    limpo = NOTA.sub(" ", texto)
+    limpo = re.sub(r"\s+", " ", limpo).strip()  # espaços duplicados → um
+    limpo = re.sub(r"\s+([.;,:])", r"\1", limpo)  # "direitos ." → "direitos."
+    return limpo, notas
 
 
 def eh_revogado(caput: str) -> bool:
@@ -91,8 +140,82 @@ def eh_revogado(caput: str) -> bool:
 
     Só o caput importa: um inciso revogado ("IV - (Revogado pela EC 45...)") não
     revoga o artigo, e essa linha nem chega aqui.
+
+    Regra: há uma nota de revogação e, tirando o rótulo e as notas, não sobra
+    texto de verdade (no máximo "e Parágrafo único.").
     """
-    raise NotImplementedError("parser.eh_revogado")
+    sem_notas, notas = separar_notas(caput)
+    if not any(nota.lower().startswith("revogad") for nota in notas):
+        return False
+
+    resto = re.sub(r"^Art(?:igo)?\.?\s*\d+\s*[º°]?\s*(-[A-Z])?\s*[.\-–]?", "", sem_notas).strip()
+    resto = re.sub(r"^e\s+Parágrafo único\.?", "", resto, flags=re.IGNORECASE).strip()
+    return resto in ("", ".")
+
+
+# --- o parser ------------------------------------------------------------------------
+
+# Níveis da hierarquia, do maior para o menor. Definir um nível zera os de baixo.
+NIVEIS = ("titulo", "capitulo", "secao", "subsecao")
+
+# Palavra inicial do heading (sem acento, maiúscula) → nível.
+# SUBSECAO vem antes de SECAO: "SUBSECAO..." também não começa com "SECAO",
+# mas a ordem deixa a intenção clara.
+PALAVRA_NIVEL = (
+    ("TITULO", "titulo"),
+    ("CAPITULO", "capitulo"),
+    ("SUBSECAO", "subsecao"),
+    ("SECAO", "secao"),
+)
+
+ADCT = "ATO DAS DISPOSICOES CONSTITUCIONAIS TRANSITORIAS"
+
+
+def _chave(texto: str) -> str:
+    """'Seção I — Do DF' → 'SECAO I — DO DF': sem acento e em maiúsculas, para comparar."""
+    decomposto = unicodedata.normalize("NFD", texto)
+    sem_acento = "".join(c for c in decomposto if unicodedata.category(c) != "Mn")
+    return sem_acento.upper()
+
+
+@dataclass
+class _Aberto:
+    """Dispositivo em construção enquanto o parser lê as linhas dele."""
+
+    parte: str
+    dispositivo: str
+    numero: str | None
+    hierarquia: dict[str, str | None]
+    paragrafos: list[str] = field(default_factory=list)
+
+
+def _fechar(aberto: _Aberto | None, saida: list[Dispositivo]) -> None:
+    """Transforma o dispositivo aberto num Dispositivo e acrescenta em `saida`."""
+    if aberto is None:
+        return
+
+    paragrafos = [limpar_markdown(p) for p in aberto.paragrafos]
+    textos: list[str] = []
+    notas: list[str] = []
+    for paragrafo in paragrafos:
+        texto, notas_do_paragrafo = separar_notas(paragrafo)
+        textos.append(texto)
+        notas.extend(notas_do_paragrafo)
+
+    revogado = aberto.dispositivo == "artigo" and bool(paragrafos) and eh_revogado(paragrafos[0])
+
+    saida.append(
+        Dispositivo(
+            parte=aberto.parte,
+            dispositivo=aberto.dispositivo,
+            numero=aberto.numero,
+            ordem=len(saida) + 1,
+            texto="\n".join(textos),
+            notas=notas,
+            revogado=revogado,
+            **aberto.hierarquia,
+        )
+    )
 
 
 def parsear_constituicao(corpo: str) -> list[Dispositivo]:
@@ -136,4 +259,54 @@ def parsear_constituicao(corpo: str) -> list[Dispositivo]:
         Sempre False no preâmbulo.
       - ordem: 1, 2, 3... na ordem do arquivo.
     """
-    raise NotImplementedError("parser.parsear_constituicao")
+    saida: list[Dispositivo] = []
+    parte = "permanente"
+    hierarquia: dict[str, str | None] = dict.fromkeys(NIVEIS)  # todos None
+    aberto: _Aberto | None = None
+    nas_assinaturas = False
+
+    for linha in corpo.split("\n"):
+        heading = LINHA_HEADING.match(linha)
+        if heading:
+            _fechar(aberto, saida)
+            aberto = None
+            nas_assinaturas = False
+
+            texto = heading.group(1)
+            chave = _chave(texto)
+
+            if chave.startswith("PREAMBULO"):
+                aberto = _Aberto(parte, "preambulo", None, dict(hierarquia))
+            elif chave.startswith(ADCT):
+                parte = "adct"
+                hierarquia = dict.fromkeys(NIVEIS)
+            else:
+                for palavra, nivel in PALAVRA_NIVEL:
+                    if chave.startswith(palavra):
+                        hierarquia[nivel] = texto
+                        for abaixo in NIVEIS[NIVEIS.index(nivel) + 1 :]:
+                            hierarquia[abaixo] = None
+                        break
+            continue
+
+        if nas_assinaturas or not linha.strip():
+            continue
+
+        if linha.startswith("Brasília,"):
+            _fechar(aberto, saida)
+            aberto = None
+            nas_assinaturas = True
+            continue
+
+        artigo = LINHA_ARTIGO.match(linha)
+        if artigo:
+            _fechar(aberto, saida)
+            numero = normalizar_numero(artigo.group(1))
+            aberto = _Aberto(parte, "artigo", numero, dict(hierarquia), [linha])
+            continue
+
+        if aberto is not None:
+            aberto.paragrafos.append(linha)
+
+    _fechar(aberto, saida)
+    return saida
