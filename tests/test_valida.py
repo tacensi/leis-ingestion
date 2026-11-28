@@ -68,6 +68,13 @@ def test_texto_vazio():
     assert checar_textos([art("1"), art("2", texto="   ")]) == [Problema("vazio", "permanente", "2")]
 
 
+def test_artigo_revogado_pode_ficar_vazio():
+    revogado = Dispositivo(
+        parte="permanente", dispositivo="artigo", numero="2", ordem=0, texto="", revogado=True, titulo="T"
+    )
+    assert checar_textos([art("1"), revogado]) == []
+
+
 def test_texto_grande():
     assert checar_textos([art("1", texto="x" * 101)], maximo=100) == [
         Problema("grande", "permanente", "1")

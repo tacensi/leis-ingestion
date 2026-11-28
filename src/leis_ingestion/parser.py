@@ -47,6 +47,10 @@ PREFIXOS_NOTA = (
 #   [.\-–]?          pontuação opcional no fim: ".", "-" ou "–"
 ROTULO_ARTIGO = re.compile(r"^Art(?:igo)?\.?\s*(\d+)\s*[º°]?\s*(-[A-Z])?\s*[.\-–]?\s*$")
 
+# O mesmo rótulo no começo de um texto, seguido do resto do caput.
+# "Art. 5º Todos são iguais" → casa "Art. 5º ". Sem o $ do ROTULO_ARTIGO.
+PREFIXO_ROTULO = re.compile(r"^Art(?:igo)?\.?\s*\d+\s*[º°]?\s*(-[A-Z])?\s*[.\-–]?\s*")
+
 # Linha que abre um artigo: o rótulo em negrito no começo. "**Art. 5º** Todos..."
 LINHA_ARTIGO = re.compile(r"^\*\*(Art(?:igo)?\.?\s*\d+[^*]*)\*\*")
 
@@ -128,6 +132,20 @@ def separar_notas(texto: str) -> tuple[str, list[str]]:
     return limpo, notas
 
 
+def tirar_rotulo(caput: str) -> str:
+    """Tira o rótulo do começo do caput, já sem markdown.
+
+        "Art. 1º A República Federativa"  -> "A República Federativa"
+        "Art. 1º. Os Ministros"           -> "Os Ministros"      (ADCT)
+        "Artigo 1° - O Estado"            -> "O Estado"          (SP)
+        "Art. 171."                       -> ""                  (revogado)
+        "Parágrafo único. Todo o poder"   -> sem mudança
+
+    O número continua no campo `numero`; o rótulo dá para remontar dele.
+    """
+    return PREFIXO_ROTULO.sub("", caput, count=1)
+
+
 def eh_revogado(caput: str) -> bool:
     """O artigo inteiro foi revogado?
 
@@ -148,7 +166,7 @@ def eh_revogado(caput: str) -> bool:
     if not any(nota.lower().startswith("revogad") for nota in notas):
         return False
 
-    resto = re.sub(r"^Art(?:igo)?\.?\s*\d+\s*[º°]?\s*(-[A-Z])?\s*[.\-–]?", "", sem_notas).strip()
+    resto = tirar_rotulo(sem_notas).strip()
     resto = re.sub(r"^e\s+Parágrafo único\.?", "", resto, flags=re.IGNORECASE).strip()
     return resto in ("", ".")
 
@@ -203,6 +221,8 @@ def _fechar(aberto: _Aberto | None, saida: list[Dispositivo]) -> None:
         notas.extend(notas_do_paragrafo)
 
     revogado = aberto.dispositivo == "artigo" and bool(paragrafos) and eh_revogado(paragrafos[0])
+    if aberto.dispositivo == "artigo" and textos:
+        textos[0] = tirar_rotulo(textos[0])
 
     saida.append(
         Dispositivo(
@@ -252,8 +272,8 @@ def parsear_constituicao(corpo: str) -> list[Dispositivo]:
 
     Cada dispositivo fechado vira um Dispositivo com:
       - texto: cada parágrafo passa por limpar_markdown e separar_notas;
-        os parágrafos ficam unidos por "\\n". O rótulo fica no texto:
-        "Art. 1º A República...".
+        os parágrafos ficam unidos por "\\n". O rótulo sai do texto
+        (tirar_rotulo): "A República...". Artigo revogado fica com texto vazio.
       - notas: todas as notas do artigo, na ordem.
       - revogado: eh_revogado(primeiro parágrafo sem markdown e com notas).
         Sempre False no preâmbulo.

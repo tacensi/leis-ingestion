@@ -62,13 +62,14 @@ def checar_sequencia(dispositivos: list[Dispositivo]) -> list[Problema]:
 def checar_textos(dispositivos: list[Dispositivo], maximo: int = 30_000) -> list[Problema]:
     """Textos suspeitos.
 
-    - texto vazio (ou só espaços) → Problema("vazio", parte, numero)
+    - texto vazio (ou só espaços) → Problema("vazio", parte, numero), exceto
+      em artigo revogado, que fica vazio sem o rótulo
     - texto com mais de `maximo` caracteres → Problema("grande", parte, numero),
       sinal de dois artigos colados.
     """
     problemas: list[Problema] = []
     for d in dispositivos:
-        if not d.texto.strip():  # string vazia é "falsa"
+        if not d.texto.strip() and not d.revogado:  # string vazia é "falsa"
             problemas.append(Problema("vazio", d.parte, d.numero))
         elif len(d.texto) > maximo:
             problemas.append(Problema("grande", d.parte, d.numero))

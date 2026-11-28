@@ -99,6 +99,7 @@ texto = "idade mínima para ser presidente da república"
 "br-cf-1988-permanente-art-123" = 0  # pool v1
 "br-cf-1988-permanente-art-61" = 0   # pool v1
 "br-cf-1988-permanente-art-66" = 0   # pool v1
+"br-cf-1988-permanente-art-40" = 0   # pool v2
 
 [[consultas]]
 id = "saude-estrangeiros"
@@ -189,6 +190,7 @@ texto = "quem pode ser punido por poluir um rio?"
 "br-cf-1988-permanente-art-8" = 0    # pool v1
 "br-cf-1988-permanente-art-176" = 0  # pool v1
 "br-cf-1988-adct-art-82" = 0         # pool v1
+"br-cf-1988-permanente-art-146" = 0  # pool v2
 
 [[consultas]]
 id = "ferias-sem-um-ano"
@@ -235,6 +237,7 @@ texto = "é permitido abortar um feto com defeito congenito"
 "br-cf-1988-permanente-art-173" = 0  # pool v1
 "br-cf-1988-permanente-art-199" = 0  # pool v1
 "br-cf-1988-permanente-art-8" = 0    # pool v1
+"br-cf-1988-permanente-art-167" = 0  # pool v2
 
 [[consultas]]
 id = "mentir-para-nao-se-incriminar"
@@ -309,6 +312,7 @@ texto = "posso ser impedido de ir e vir?"
 "br-cf-1988-permanente-art-80" = 0   # pool v1
 "br-cf-1988-permanente-art-54" = 0   # pool v1
 "br-cf-1988-adct-art-4" = 0          # pool v1
+"br-cf-1988-permanente-art-79" = 0   # pool v2
 
 [[consultas]]
 id = "escola-publica-mensalidade"
@@ -443,6 +447,8 @@ texto = "posso votar com menos de 18 anos?"
 "br-cf-1988-adct-art-78" = 0         # pool v1
 "br-cf-1988-permanente-art-98" = 0   # pool v1
 "br-cf-1988-permanente-art-78" = 0   # pool v1
+"br-cf-1988-permanente-art-77" = 0   # pool v2
+"br-cf-1988-permanente-art-60" = 0   # pool v2
 
 [[consultas]]
 id = "terras-indigenas"

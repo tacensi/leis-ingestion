@@ -12,6 +12,7 @@ from leis_ingestion.parser import (
     normalizar_numero,
     parsear_constituicao,
     separar_notas,
+    tirar_rotulo,
 )
 
 # --- normalizar_numero ---------------------------------------------------------
@@ -103,6 +104,24 @@ def test_parenteses_que_nao_sao_nota_ficam():
 
 def test_sem_notas():
     assert separar_notas("I - a soberania;") == ("I - a soberania;", [])
+
+
+# --- tirar_rotulo --------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("caput", "esperado"),
+    [
+        ("Art. 1º A República Federativa", "A República Federativa"),
+        ("Art. 1º. Os Ministros", "Os Ministros"),
+        ("Art. 37-A. Lei disporá", "Lei disporá"),
+        ("Artigo 1° - O Estado", "O Estado"),
+        ("Art. 171.", ""),
+        ("Parágrafo único. Todo o poder", "Parágrafo único. Todo o poder"),
+    ],
+)
+def test_tirar_rotulo(caput, esperado):
+    assert tirar_rotulo(caput) == esperado
 
 
 # --- eh_revogado ---------------------------------------------------------------
@@ -231,7 +250,7 @@ def test_secao_sem_nome(dispositivos):
 def test_texto_do_artigo_tem_caput_incisos_e_paragrafos(dispositivos):
     a = artigo(dispositivos, "permanente", "1")
 
-    assert a.texto.startswith("Art. 1º A República Federativa do Brasil")
+    assert a.texto.startswith("A República Federativa do Brasil")
     assert "\nI - a soberania;\n" in a.texto
     assert "\nV - o pluralismo político." in a.texto
     assert "\nParágrafo único. Todo o poder emana do povo" in a.texto
@@ -271,7 +290,7 @@ def test_revogados(dispositivos):
 def test_artigo_revogado_guarda_a_nota(dispositivos):
     a = artigo(dispositivos, "permanente", "171")
 
-    assert a.texto.startswith("Art. 171")
+    assert a.texto == ""
     assert a.notas == ["Revogado pela Emenda Constitucional nº 6, de 1995"]
 
 
@@ -289,7 +308,7 @@ def test_adct_zera_a_hierarquia(dispositivos):
     assert a.titulo is None
     assert a.capitulo is None
     assert a.secao is None
-    assert a.texto.startswith("Art. 1º. O Presidente da República")
+    assert a.texto.startswith("O Presidente da República")
 
 
 def test_paragrafos_do_adct(dispositivos):
@@ -330,4 +349,4 @@ def test_nivel_do_heading_nao_importa():
 
     assert (a1.numero, a1.titulo, a1.capitulo) == ("1", "TÍTULO I — Dos Fundamentos do Estado", None)
     assert (a5.numero, a5.capitulo) == ("5", "CAPÍTULO I — Disposições Preliminares")
-    assert a5.texto.startswith("Artigo 5° - São Poderes do Estado")
+    assert a5.texto.startswith("São Poderes do Estado")
