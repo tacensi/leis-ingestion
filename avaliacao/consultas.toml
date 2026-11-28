@@ -44,6 +44,12 @@ texto = "direito de greve"
 "br-cf-1988-permanente-art-37" = 1   # VII: greve do servidor público
 "br-cf-1988-permanente-art-114" = 1  # competência da Justiça do Trabalho para greve
 "br-cf-1988-permanente-art-142" = 1  # militares: proibição de greve
+"br-cf-1988-permanente-art-6" = 0    # pool v1
+"br-cf-1988-permanente-art-156" = 0  # pool v1
+"br-cf-1988-adct-art-9" = 0          # pool v1
+"br-cf-1988-adct-art-7" = 0          # pool v1
+"br-cf-1988-permanente-art-5" = 0    # pool v1
+"br-cf-1988-adct-art-31" = 0         # pool v1
 
 [[consultas]]
 id = "ferias-remuneradas"
@@ -53,6 +59,14 @@ texto = "férias anuais remuneradas"
 "br-cf-1988-permanente-art-7" = 2    # XVII: férias com um terço a mais
 "br-cf-1988-permanente-art-93" = 0   # férias coletivas nos tribunais
 "br-cf-1988-permanente-art-96" = 0   # férias dos membros dos tribunais
+"br-cf-1988-adct-art-78" = 0         # pool v1
+"br-cf-1988-adct-art-33" = 0         # pool v1
+"br-cf-1988-permanente-art-39" = 0   # pool v1
+"br-cf-1988-adct-art-86" = 0         # pool v1
+"br-cf-1988-permanente-art-135" = 0  # pool v1
+"br-cf-1988-permanente-art-182" = 0  # pool v1
+"br-cf-1988-permanente-art-54" = 0   # pool v1
+"br-cf-1988-permanente-art-56" = 0   # pool v1
 
 [[consultas]]
 id = "mandado-de-seguranca"
@@ -66,6 +80,9 @@ texto = "mandado de segurança"
 "br-cf-1988-permanente-art-109" = 1  # competência dos juízes federais
 "br-cf-1988-permanente-art-114" = 1  # competência da Justiça do Trabalho
 "br-cf-1988-permanente-art-121" = 1  # Justiça Eleitoral
+"br-cf-1988-permanente-art-149-A" = 0# pool v1
+"br-cf-1988-permanente-art-144" = 0  # pool v1
+"br-cf-1988-permanente-preambulo" = 0# pool v1
 
 [[consultas]]
 id = "idade-minima-presidente"
@@ -73,6 +90,15 @@ tipo = "pergunta"
 texto = "idade mínima para ser presidente da república"
 [consultas.relevantes]
 "br-cf-1988-permanente-art-14" = 2   # § 3º, VI, a: trinta e cinco anos
+"br-cf-1988-permanente-art-89" = 0   # pool v1
+"br-cf-1988-permanente-art-104" = 0  # pool v1
+"br-cf-1988-permanente-art-115" = 0  # pool v1
+"br-cf-1988-permanente-art-201" = 0  # pool v1
+"br-cf-1988-permanente-art-107" = 0  # pool v1
+"br-cf-1988-permanente-art-101" = 0  # pool v1
+"br-cf-1988-permanente-art-123" = 0  # pool v1
+"br-cf-1988-permanente-art-61" = 0   # pool v1
+"br-cf-1988-permanente-art-66" = 0   # pool v1
 
 [[consultas]]
 id = "saude-estrangeiros"
@@ -83,6 +109,14 @@ texto = "acesso a saude pra estrangeiros"
 "br-cf-1988-permanente-art-5" = 1    # caput: igualdade aos estrangeiros residentes
 "br-cf-1988-permanente-art-6" = 1    # saúde como direito social
 "br-cf-1988-permanente-art-198" = 1  # SUS, atendimento integral
+"br-cf-1988-permanente-art-20" = 0   # pool v1
+"br-cf-1988-permanente-art-227" = 0  # pool v1
+"br-cf-1988-permanente-art-208" = 0  # pool v1
+"br-cf-1988-permanente-art-199" = 0  # pool v1
+"br-cf-1988-adct-art-79" = 0         # pool v1
+"br-cf-1988-permanente-art-34" = 0   # pool v1
+"br-cf-1988-permanente-art-17" = 0   # pool v1
+"br-cf-1988-permanente-art-23" = 0   # pool v1
 
 [[consultas]]
 id = "grandes-fortunas"
@@ -90,6 +124,15 @@ tipo = "literal"
 texto = "imposto sobre grandes fortunas"
 [consultas.relevantes]
 "br-cf-1988-permanente-art-153" = 2  # VII
+"br-cf-1988-permanente-art-136" = 0  # pool v1
+"br-cf-1988-permanente-art-147" = 0  # pool v1
+"br-cf-1988-permanente-art-156-B" = 0# pool v1
+"br-cf-1988-adct-art-130" = 0        # pool v1
+"br-cf-1988-permanente-art-155" = 1  # pool v1: competência tributária dos estados, ao lado do art. 153
+"br-cf-1988-permanente-art-156-A" = 0# pool v1
+"br-cf-1988-permanente-art-157" = 0  # pool v1
+"br-cf-1988-permanente-art-154" = 0  # pool v1
+"br-cf-1988-adct-art-82" = 0         # pool v1
 
 [[consultas]]
 id = "licenca-paternidade"
@@ -98,6 +141,14 @@ texto = "licença-paternidade"
 [consultas.relevantes]
 "br-cf-1988-permanente-art-7" = 2    # XIX
 "br-cf-1988-adct-art-10" = 2         # § 1º: cinco dias até a lei regulamentar
+"br-cf-1988-permanente-art-83" = 0   # pool v1
+"br-cf-1988-permanente-art-226" = 0  # pool v1
+"br-cf-1988-permanente-art-56" = 0   # pool v1
+"br-cf-1988-permanente-art-27" = 0   # pool v1
+"br-cf-1988-permanente-art-55" = 0   # pool v1
+"br-cf-1988-permanente-art-220" = 0  # pool v1
+"br-cf-1988-permanente-art-53" = 0   # pool v1
+"br-cf-1988-permanente-art-96" = 0   # pool v1
 
 [[consultas]]
 id = "preservacao-meio-ambiente"
@@ -117,6 +168,7 @@ texto = "preservação do meio ambiente"
 "br-cf-1988-permanente-art-200" = 0  # menção de passagem (SUS)
 "br-cf-1988-permanente-art-220" = 0  # menção de passagem (comunicação)
 "br-cf-1988-permanente-art-224" = 0  # menção de passagem (comunicação)
+"br-cf-1988-permanente-art-239" = 0  # pool v1
 
 [[consultas]]
 id = "punicao-poluir-rio"
@@ -127,6 +179,16 @@ texto = "quem pode ser punido por poluir um rio?"
 "br-cf-1988-permanente-art-24" = 1   # VIII: legislar sobre responsabilidade por dano ambiental
 "br-cf-1988-permanente-art-23" = 1   # VI: competência comum para combater a poluição
 "br-cf-1988-permanente-art-129" = 1  # III: Ministério Público, ação civil pública
+"br-cf-1988-permanente-art-242" = 0  # pool v1
+"br-cf-1988-adct-art-8" = 0          # pool v1
+"br-cf-1988-permanente-art-216" = 0  # pool v1
+"br-cf-1988-permanente-art-60" = 0   # pool v1
+"br-cf-1988-permanente-art-213" = 0  # pool v1
+"br-cf-1988-permanente-art-136" = 0  # pool v1
+"br-cf-1988-adct-art-136" = 0        # pool v1
+"br-cf-1988-permanente-art-8" = 0    # pool v1
+"br-cf-1988-permanente-art-176" = 0  # pool v1
+"br-cf-1988-adct-art-82" = 0         # pool v1
 
 [[consultas]]
 id = "ferias-sem-um-ano"
@@ -140,6 +202,15 @@ texto = "posso tirar férias sem ter um ano trabalhado"
 "br-cf-1988-permanente-art-142" = 1  # § 3º, VIII: estende o XVII aos militares
 "br-cf-1988-permanente-art-93" = 0   # férias nos tribunais, outro assunto
 "br-cf-1988-permanente-art-96" = 0   # férias dos juízes, outro assunto
+"br-cf-1988-permanente-art-28" = 0   # pool v1
+"br-cf-1988-permanente-art-82" = 0   # pool v1
+"br-cf-1988-permanente-art-201" = 0  # pool v1
+"br-cf-1988-adct-art-43" = 0         # pool v1
+"br-cf-1988-permanente-art-109" = 0  # pool v1
+"br-cf-1988-adct-art-26" = 0         # pool v1
+"br-cf-1988-adct-art-79" = 0         # pool v1
+"br-cf-1988-permanente-art-6" = 0    # pool v1
+"br-cf-1988-adct-art-10" = 0         # pool v1
 
 [[consultas]]
 id = "aborto-defeito-congenito"
@@ -154,6 +225,16 @@ texto = "é permitido abortar um feto com defeito congenito"
 "br-cf-1988-permanente-art-7" = 0    # XVIII: licença à gestante, outro assunto
 "br-cf-1988-permanente-art-201" = 0  # II: proteção previdenciária à gestante, outro assunto
 "br-cf-1988-adct-art-10" = 0         # II, b: estabilidade da gestante, outro assunto
+"br-cf-1988-adct-art-78" = 0         # pool v1
+"br-cf-1988-adct-art-69" = 0         # pool v1
+"br-cf-1988-permanente-art-128" = 0  # pool v1
+"br-cf-1988-permanente-art-146" = 0  # pool v1
+"br-cf-1988-permanente-art-236" = 0  # pool v1
+"br-cf-1988-permanente-art-98" = 0   # pool v1
+"br-cf-1988-permanente-art-49" = 0   # pool v1
+"br-cf-1988-permanente-art-173" = 0  # pool v1
+"br-cf-1988-permanente-art-199" = 0  # pool v1
+"br-cf-1988-permanente-art-8" = 0    # pool v1
 
 [[consultas]]
 id = "mentir-para-nao-se-incriminar"
@@ -164,6 +245,16 @@ texto = "posso mentir no tribunal pra não me incriminar?"
 # si) está no art. 5º.
 [consultas.relevantes]
 "br-cf-1988-permanente-art-5" = 2    # LXIII: direito de permanecer calado; LV: ampla defesa
+"br-cf-1988-permanente-art-72" = 0   # pool v1
+"br-cf-1988-permanente-art-20" = 0   # pool v1
+"br-cf-1988-permanente-art-142" = 0  # pool v1
+"br-cf-1988-adct-art-78" = 0         # pool v1
+"br-cf-1988-adct-art-13" = 0         # pool v1
+"br-cf-1988-permanente-art-105" = 0  # pool v1
+"br-cf-1988-permanente-art-78" = 0   # pool v1
+"br-cf-1988-permanente-art-220" = 0  # pool v1
+"br-cf-1988-permanente-art-109" = 0  # pool v1
+"br-cf-1988-adct-art-4" = 0          # pool v1
 
 [[consultas]]
 id = "nascido-no-exterior-presidente"
@@ -172,6 +263,15 @@ texto = "brasileiro nascido fora do pais pode ser presidente"
 [consultas.relevantes]
 "br-cf-1988-permanente-art-12" = 2   # I, c: nato nascido no exterior; § 3º, I: presidente só nato
 "br-cf-1988-permanente-art-14" = 1   # § 3º, I: nacionalidade como condição de elegibilidade
+"br-cf-1988-adct-art-95" = 1         # pool v1: registro de nascidos no estrangeiro filhos de brasileiros
+"br-cf-1988-permanente-art-176" = 0  # pool v1
+"br-cf-1988-permanente-art-87" = 0   # pool v1
+"br-cf-1988-permanente-art-66" = 0   # pool v1
+"br-cf-1988-permanente-art-83" = 0   # pool v1
+"br-cf-1988-adct-art-63" = 0         # pool v1
+"br-cf-1988-permanente-art-78" = 0   # pool v1
+"br-cf-1988-permanente-art-109" = 0  # pool v1
+"br-cf-1988-permanente-art-235" = 0  # pool v1
 
 [[consultas]]
 id = "moradia-por-tempo-de-ocupacao"
@@ -185,6 +285,12 @@ texto = "direito de moradia por tempo de ocupação"
 "br-cf-1988-permanente-art-6" = 1    # moradia como direito social
 "br-cf-1988-permanente-art-30" = 0   # VIII: ocupação do solo urbano, outro sentido
 "br-cf-1988-permanente-art-231" = 0  # § 6º: ocupação de terras indígenas, outro sentido
+"br-cf-1988-permanente-art-136" = 0  # pool v1
+"br-cf-1988-permanente-art-54" = 0   # pool v1
+"br-cf-1988-permanente-art-201" = 0  # pool v1
+"br-cf-1988-permanente-art-7" = 0    # pool v1
+"br-cf-1988-permanente-art-41" = 0   # pool v1
+"br-cf-1988-adct-art-68" = 0         # pool v1
 
 [[consultas]]
 id = "impedido-de-ir-e-vir"
@@ -193,6 +299,16 @@ texto = "posso ser impedido de ir e vir?"
 # "Ir e vir" não aparece na CF, que fala em "locomoção".
 [consultas.relevantes]
 "br-cf-1988-permanente-art-5" = 2    # XV: livre locomoção; LXVIII: habeas corpus
+"br-cf-1988-permanente-art-78" = 0   # pool v1
+"br-cf-1988-permanente-art-36" = 0   # pool v1
+"br-cf-1988-adct-art-64" = 0         # pool v1
+"br-cf-1988-adct-art-28" = 0         # pool v1
+"br-cf-1988-permanente-art-220" = 0  # pool v1
+"br-cf-1988-permanente-art-27" = 0   # pool v1
+"br-cf-1988-permanente-art-160" = 0  # pool v1
+"br-cf-1988-permanente-art-80" = 0   # pool v1
+"br-cf-1988-permanente-art-54" = 0   # pool v1
+"br-cf-1988-adct-art-4" = 0          # pool v1
 
 [[consultas]]
 id = "escola-publica-mensalidade"
@@ -203,6 +319,15 @@ texto = "a escola do governo pode cobrar mensalidade?"
 "br-cf-1988-permanente-art-206" = 2  # IV: gratuidade do ensino público em estabelecimentos oficiais
 "br-cf-1988-permanente-art-208" = 1  # I e II: educação básica obrigatória e gratuita, ensino médio gratuito
 "br-cf-1988-permanente-art-205" = 1  # educação, direito de todos e dever do Estado
+"br-cf-1988-adct-art-54" = 0         # pool v1
+"br-cf-1988-permanente-art-213" = 1  # pool v1: recursos públicos para as escolas públicas
+"br-cf-1988-permanente-art-39" = 0   # pool v1
+"br-cf-1988-adct-art-64" = 0         # pool v1
+"br-cf-1988-permanente-art-37" = 0   # pool v1
+"br-cf-1988-permanente-art-93" = 0   # pool v1
+"br-cf-1988-adct-art-125" = 0        # pool v1
+"br-cf-1988-permanente-art-153" = 0  # pool v1
+"br-cf-1988-permanente-art-242" = 1  # pool v1: fora do top 10; exceção à gratuidade do art. 206, IV
 
 [[consultas]]
 id = "protecao-aos-idosos"
@@ -215,6 +340,13 @@ texto = "proteção aos idosos"
 "br-cf-1988-permanente-art-201" = 1  # I: previdência por idade avançada
 "br-cf-1988-permanente-art-14" = 1   # § 1º, II, b: voto facultativo aos maiores de setenta anos
 "br-cf-1988-permanente-art-77" = 0   # § 5º: desempate pelo mais idoso, outro assunto
+"br-cf-1988-permanente-art-24" = 0   # pool v1
+"br-cf-1988-permanente-art-196" = 0  # pool v1
+"br-cf-1988-permanente-art-226" = 0  # pool v1
+"br-cf-1988-permanente-preambulo" = 0# pool v1
+"br-cf-1988-permanente-art-6" = 0    # pool v1
+"br-cf-1988-permanente-art-174" = 0  # pool v1
+"br-cf-1988-permanente-art-200" = 0  # pool v1
 
 [[consultas]]
 id = "servico-militar"
@@ -229,6 +361,14 @@ texto = "serviço militar"
 "br-cf-1988-permanente-art-142" = 0    # Forças Armadas e carreira militar, outro assunto
 "br-cf-1988-permanente-art-201" = 0    # § 9º-A: tempo de serviço militar na aposentadoria, de passagem
 "br-cf-1988-permanente-art-167-A" = 0  # menção orçamentária, de passagem
+"br-cf-1988-adct-art-89" = 0         # pool v1
+"br-cf-1988-permanente-art-144" = 0  # pool v1
+"br-cf-1988-permanente-art-42" = 0   # pool v1
+"br-cf-1988-permanente-art-125" = 0  # pool v1
+"br-cf-1988-permanente-art-122" = 0  # pool v1
+"br-cf-1988-permanente-art-124" = 0  # pool v1
+"br-cf-1988-permanente-art-21" = 0   # pool v1
+"br-cf-1988-permanente-art-22" = 0   # pool v1
 
 [[consultas]]
 id = "punido-por-algo-que-nao-era-crime"
@@ -236,6 +376,15 @@ tipo = "pergunta"
 texto = "posso ser punido por algo que não era crime quando fiz?"
 [consultas.relevantes]
 "br-cf-1988-permanente-art-5" = 2    # XXXIX: não há crime sem lei anterior; XL: lei penal não retroage
+"br-cf-1988-permanente-art-109" = 0  # pool v1
+"br-cf-1988-permanente-art-86" = 0   # pool v1
+"br-cf-1988-permanente-art-66" = 0   # pool v1
+"br-cf-1988-permanente-art-78" = 0   # pool v1
+"br-cf-1988-adct-art-8" = 0          # pool v1
+"br-cf-1988-permanente-art-12" = 0   # pool v1
+"br-cf-1988-permanente-art-53" = 0   # pool v1
+"br-cf-1988-permanente-art-220" = 0  # pool v1
+"br-cf-1988-permanente-art-139" = 0  # pool v1
 
 [[consultas]]
 id = "preso-pode-votar"
@@ -247,6 +396,15 @@ texto = "preso pode votar?"
 "br-cf-1988-permanente-art-15" = 2   # III: suspensão dos direitos políticos por condenação definitiva
 "br-cf-1988-permanente-art-14" = 1   # alistamento eleitoral e voto obrigatório
 "br-cf-1988-permanente-art-5" = 1    # LVII: presunção de inocência
+"br-cf-1988-permanente-art-53" = 0   # pool v1
+"br-cf-1988-permanente-art-136" = 0  # pool v1
+"br-cf-1988-permanente-art-60" = 0   # pool v1
+"br-cf-1988-permanente-art-97" = 0   # pool v1
+"br-cf-1988-adct-art-39" = 0         # pool v1
+"br-cf-1988-adct-art-11" = 0         # pool v1
+"br-cf-1988-permanente-art-8" = 0    # pool v1
+"br-cf-1988-permanente-art-77" = 0   # pool v1
+"br-cf-1988-permanente-art-52" = 0   # pool v1
 
 [[consultas]]
 id = "lei-municipal-contra-estadual"
@@ -259,6 +417,15 @@ texto = "uma lei municipal pode ir contra uma lei estadual?"
 "br-cf-1988-permanente-art-29" = 1   # lei orgânica municipal respeita a Constituição estadual
 "br-cf-1988-permanente-art-24" = 1   # competência concorrente, normas gerais e suplementares
 "br-cf-1988-permanente-art-18" = 1   # autonomia dos entes federativos
+"br-cf-1988-adct-art-11" = 0         # pool v1
+"br-cf-1988-permanente-art-242" = 0  # pool v1
+"br-cf-1988-permanente-art-103-A" = 0# pool v1
+"br-cf-1988-permanente-art-35" = 0   # pool v1
+"br-cf-1988-permanente-art-31" = 0   # pool v1
+"br-cf-1988-permanente-art-212" = 0  # pool v1
+"br-cf-1988-adct-art-86" = 0         # pool v1
+"br-cf-1988-adct-art-127" = 0        # pool v1
+"br-cf-1988-permanente-art-182" = 0  # pool v1
 
 [[consultas]]
 id = "votar-menor-de-18"
@@ -267,6 +434,15 @@ texto = "posso votar com menos de 18 anos?"
 # A CF escreve "dezoito" por extenso; o BM25 não liga "18" a "dezoito".
 [consultas.relevantes]
 "br-cf-1988-permanente-art-14" = 2   # § 1º, II, c: voto facultativo entre dezesseis e dezoito anos
+"br-cf-1988-adct-art-18-A" = 0       # pool v1
+"br-cf-1988-adct-art-3" = 0          # pool v1
+"br-cf-1988-permanente-art-28" = 0   # pool v1
+"br-cf-1988-adct-art-80" = 0         # pool v1
+"br-cf-1988-permanente-art-52" = 0   # pool v1
+"br-cf-1988-adct-art-18" = 0         # pool v1
+"br-cf-1988-adct-art-78" = 0         # pool v1
+"br-cf-1988-permanente-art-98" = 0   # pool v1
+"br-cf-1988-permanente-art-78" = 0   # pool v1
 
 [[consultas]]
 id = "terras-indigenas"
@@ -284,6 +460,11 @@ texto = "terras indígenas"
 "br-cf-1988-permanente-art-232" = 0  # ida a juízo, indígenas em geral
 "br-cf-1988-permanente-art-210" = 0  # § 2º: línguas indígenas no ensino
 "br-cf-1988-permanente-art-215" = 0  # § 1º: culturas indígenas
+"br-cf-1988-permanente-art-188" = 0  # pool v1
+"br-cf-1988-adct-art-51" = 0         # pool v1
+"br-cf-1988-adct-art-68" = 0         # pool v1
+"br-cf-1988-permanente-art-191" = 0  # pool v1
+"br-cf-1988-permanente-art-26" = 0   # pool v1
 
 [[consultas]]
 id = "orcamento-federal-saude"
@@ -300,3 +481,9 @@ texto = "orçamento federal para a saúde"
 "br-cf-1988-permanente-art-35" = 0   # intervenção em municípios por não aplicar o mínimo
 "br-cf-1988-adct-art-76-A" = 0       # desvinculação de receitas dos estados
 "br-cf-1988-adct-art-76-B" = 0       # desvinculação de receitas dos municípios
+"br-cf-1988-adct-art-55" = 1         # pool v1: 30% do orçamento da seguridade para a saúde até a LDO
+"br-cf-1988-adct-art-137" = 1        # pool v1: saldos do Fundo Nacional de Saúde da Covid
+"br-cf-1988-adct-art-71" = 1         # pool v1: Fundo Social de Emergência, prioridade para saúde
+"br-cf-1988-permanente-art-99" = 0   # pool v1
+"br-cf-1988-permanente-art-6" = 0    # pool v1
+"br-cf-1988-permanente-art-24" = 0   # pool v1

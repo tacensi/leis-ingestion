@@ -108,6 +108,7 @@ def test_consultas_apontam_para_artigos_do_gabarito():
 
     gabarito = json.loads((RAIZ / "tests/fixtures/gabarito_cf.json").read_text(encoding="utf-8"))
     ids = {f"br-cf-1988-{a['parte']}-art-{a['numero']}" for a in gabarito["artigos"]}
+    ids.add("br-cf-1988-permanente-preambulo")  # o gabarito só lista artigos
 
     for c in carregar_consultas(RAIZ / "avaliacao" / "consultas.toml"):
         assert set(c.graus) <= ids, c.id
