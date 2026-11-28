@@ -102,6 +102,43 @@ def test_parenteses_que_nao_sao_nota_ficam():
     assert separar_notas(entrada) == (entrada, [])
 
 
+@pytest.mark.parametrize(
+    ("entrada", "esperado"),
+    [
+        (
+            "II - a diversidade; Incluído pela Emenda Constitucional nº 71, de 2012",
+            ("II - a diversidade;", ["Incluído pela Emenda Constitucional nº 71, de 2012"]),
+        ),
+        (
+            "VIII - programas de formação; e Incluído pela Emenda Constitucional nº 71, de 2012",
+            ("VIII - programas de formação; e", ["Incluído pela Emenda Constitucional nº 71, de 2012"]),
+        ),
+        ("V - a filiação partidária; Regulamento", ("V - a filiação partidária;", ["Regulamento"])),
+        ("garantir a eficiência de suas atividades. Vigência", ("garantir a eficiência de suas atividades.", ["Vigência"])),
+        ("e de pensões. (Redação dada pela EC nº 103, de 2019) (Vigência", ("e de pensões.", ["Redação dada pela EC nº 103, de 2019", "Vigência"])),
+        ("publicados na forma da lei. Vide art. 96 - ADCT", ("publicados na forma da lei.", ["Vide art. 96 - ADCT"])),
+        (
+            "Art. 1º Texto. (Incluído pela EC nº 1, de 1992) Regulamento",
+            ("Art. 1º Texto.", ["Incluído pela EC nº 1, de 1992", "Regulamento"]),
+        ),
+    ],
+)
+def test_nota_sem_parenteses_no_fim(entrada, esperado):
+    assert separar_notas(entrada) == esperado
+
+
+@pytest.mark.parametrize(
+    "entrada",
+    [
+        "V - os serviços públicos de interesse local, incluído o de transporte coletivo;",
+        "§ 1º O regulamento disporá sobre a matéria.",
+        "I - Vide o disposto no artigo anterior para o resto",
+    ],
+)
+def test_texto_parecido_com_nota_fica(entrada):
+    assert separar_notas(entrada) == (entrada, [])
+
+
 def test_sem_notas():
     assert separar_notas("I - a soberania;") == ("I - a soberania;", [])
 

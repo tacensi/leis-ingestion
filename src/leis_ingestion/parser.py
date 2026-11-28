@@ -70,6 +70,18 @@ NOTA = re.compile(
     re.IGNORECASE,
 )
 
+# Anotação SEM parênteses: só no fim do parágrafo, depois de pontuação ou de "; e",
+# e com o prefixo em maiúscula (sem IGNORECASE, para não pegar "incluído o de
+# transporte coletivo"). "princípios: Incluído pela Emenda Constitucional nº 71, de 2012"
+#   (?:(?<=[.;:,])|(?<=\se))   antes: pontuação, ou " e"  (lookbehind: olha sem consumir;
+#                              dois lookbehinds porque cada um precisa de largura fixa)
+#   \s+\(?                     espaço e, às vezes, um "(" que nunca fecha (art. 40, § 1º)
+#   ((?:prefixos)[^()\n]*?)    a nota                     (grupo 1)
+#   \s*$                       e mais nada até o fim
+NOTA_FINAL = re.compile(
+    r"(?:(?<=[.;:,])|(?<=\se))\s+\(?((?:" + "|".join(re.escape(p) for p in PREFIXOS_NOTA) + r")[^()\n]*?)\s*$"
+)
+
 
 # --- funções pequenas -------------------------------------------------------------
 
@@ -123,10 +135,22 @@ def separar_notas(texto: str) -> tuple[str, list[str]]:
         "a forma (república ou monarquia constitucional) e o sistema"
             -> (mesmo texto, [])
 
+    Também tira a anotação sem parênteses no fim do parágrafo (NOTA_FINAL):
+
+        "V - a filiação partidária; Regulamento"
+            -> ("V - a filiação partidária;", ["Regulamento"])
+
     O texto devolvido não tem espaços duplicados nem nas pontas.
     """
     notas = [m.group(1).strip() for m in NOTA.finditer(texto)]
     limpo = NOTA.sub(" ", texto)
+    # final = NOTA_FINAL.search(limpo)
+    # if final is not None:
+    #     notas.append(final.group(1))
+    #     limpo = limpo[: final.start()]
+    if final := NOTA_FINAL.search(limpo):
+        notas.append(final.group(1))
+        limpo = limpo[: final.start()]
     limpo = re.sub(r"\s+", " ", limpo).strip()  # espaços duplicados → um
     limpo = re.sub(r"\s+([.;,:])", r"\1", limpo)  # "direitos ." → "direitos."
     return limpo, notas

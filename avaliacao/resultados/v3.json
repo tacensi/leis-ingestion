@@ -1,0 +1,566 @@
+{
+  "data": "2026-11-28",
+  "indice": "constituicoes",
+  "media": {
+    "recall@10": 0.611359126984127,
+    "recall@5": 0.49836309523809524,
+    "ndcg@10": 0.5217300088940001,
+    "mrr": 0.5881944444444445
+  },
+  "por_tipo": {
+    "literal": {
+      "recall@10": 0.9166666666666666,
+      "recall@5": 0.7857142857142857,
+      "ndcg@10": 0.8371739662039782,
+      "mrr": 0.8888888888888888
+    },
+    "parafrase": {
+      "recall@10": 0.2761904761904762,
+      "recall@5": 0.19999999999999998,
+      "ndcg@10": 0.1767584734702232,
+      "mrr": 0.19047619047619047
+    },
+    "pergunta": {
+      "recall@10": 0.7000000000000001,
+      "recall@5": 0.5333333333333333,
+      "ndcg@10": 0.42234917437811603,
+      "mrr": 0.4083333333333334
+    },
+    "tema": {
+      "recall@10": 0.6078571428571429,
+      "recall@5": 0.5292857142857142,
+      "ndcg@10": 0.7454144111343747,
+      "mrr": 1.0
+    }
+  },
+  "consultas": [
+    {
+      "id": "direito-de-greve",
+      "tipo": "literal",
+      "ranking": [
+        "br-cf-1988-permanente-art-9",
+        "br-cf-1988-permanente-art-114",
+        "br-cf-1988-permanente-art-142",
+        "br-cf-1988-permanente-art-37",
+        "br-cf-1988-permanente-art-6",
+        "br-cf-1988-adct-art-9",
+        "br-cf-1988-permanente-art-156",
+        "br-cf-1988-adct-art-7",
+        "br-cf-1988-permanente-art-5",
+        "br-cf-1988-adct-art-31"
+      ],
+      "metricas": {
+        "recall@10": 1.0,
+        "recall@5": 1.0,
+        "ndcg@10": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "ferias-remuneradas",
+      "tipo": "literal",
+      "ranking": [
+        "br-cf-1988-permanente-art-7",
+        "br-cf-1988-permanente-art-96",
+        "br-cf-1988-adct-art-78",
+        "br-cf-1988-adct-art-33",
+        "br-cf-1988-permanente-art-39",
+        "br-cf-1988-adct-art-86",
+        "br-cf-1988-permanente-art-135",
+        "br-cf-1988-permanente-art-182",
+        "br-cf-1988-permanente-art-54",
+        "br-cf-1988-permanente-art-56"
+      ],
+      "metricas": {
+        "recall@10": 1.0,
+        "recall@5": 1.0,
+        "ndcg@10": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "mandado-de-seguranca",
+      "tipo": "literal",
+      "ranking": [
+        "br-cf-1988-permanente-art-121",
+        "br-cf-1988-permanente-art-108",
+        "br-cf-1988-permanente-art-102",
+        "br-cf-1988-permanente-art-105",
+        "br-cf-1988-permanente-art-114",
+        "br-cf-1988-permanente-art-109",
+        "br-cf-1988-permanente-art-149-A",
+        "br-cf-1988-permanente-art-5",
+        "br-cf-1988-permanente-art-144",
+        "br-cf-1988-permanente-preambulo"
+      ],
+      "metricas": {
+        "recall@10": 1.0,
+        "recall@5": 0.7142857142857143,
+        "ndcg@10": 0.8485546282050281,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "idade-minima-presidente",
+      "tipo": "pergunta",
+      "ranking": [
+        "br-cf-1988-permanente-art-104",
+        "br-cf-1988-permanente-art-89",
+        "br-cf-1988-permanente-art-14",
+        "br-cf-1988-permanente-art-115",
+        "br-cf-1988-permanente-art-201",
+        "br-cf-1988-permanente-art-107",
+        "br-cf-1988-permanente-art-101",
+        "br-cf-1988-permanente-art-123",
+        "br-cf-1988-permanente-art-40",
+        "br-cf-1988-permanente-art-61"
+      ],
+      "metricas": {
+        "recall@10": 1.0,
+        "recall@5": 1.0,
+        "ndcg@10": 0.5,
+        "rr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "saude-estrangeiros",
+      "tipo": "literal",
+      "ranking": [
+        "br-cf-1988-permanente-art-20",
+        "br-cf-1988-permanente-art-227",
+        "br-cf-1988-permanente-art-196",
+        "br-cf-1988-permanente-art-6",
+        "br-cf-1988-permanente-art-208",
+        "br-cf-1988-permanente-art-199",
+        "br-cf-1988-adct-art-79",
+        "br-cf-1988-permanente-art-34",
+        "br-cf-1988-permanente-art-17",
+        "br-cf-1988-permanente-art-23"
+      ],
+      "metricas": {
+        "recall@10": 0.5,
+        "recall@5": 0.5,
+        "ndcg@10": 0.40169418876974816,
+        "rr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "grandes-fortunas",
+      "tipo": "literal",
+      "ranking": [
+        "br-cf-1988-permanente-art-153",
+        "br-cf-1988-permanente-art-136",
+        "br-cf-1988-permanente-art-147",
+        "br-cf-1988-permanente-art-156-B",
+        "br-cf-1988-adct-art-130",
+        "br-cf-1988-permanente-art-155",
+        "br-cf-1988-permanente-art-156-A",
+        "br-cf-1988-permanente-art-157",
+        "br-cf-1988-permanente-art-154",
+        "br-cf-1988-adct-art-82"
+      ],
+      "metricas": {
+        "recall@10": 1.0,
+        "recall@5": 0.5,
+        "ndcg@10": 0.8955796649110442,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "licenca-paternidade",
+      "tipo": "literal",
+      "ranking": [
+        "br-cf-1988-adct-art-10",
+        "br-cf-1988-permanente-art-83",
+        "br-cf-1988-permanente-art-226",
+        "br-cf-1988-permanente-art-7",
+        "br-cf-1988-permanente-art-56",
+        "br-cf-1988-permanente-art-27",
+        "br-cf-1988-permanente-art-220",
+        "br-cf-1988-permanente-art-55",
+        "br-cf-1988-permanente-art-53",
+        "br-cf-1988-permanente-art-96"
+      ],
+      "metricas": {
+        "recall@10": 1.0,
+        "recall@5": 1.0,
+        "ndcg@10": 0.8772153153380493,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "preservacao-meio-ambiente",
+      "tipo": "tema",
+      "ranking": [
+        "br-cf-1988-permanente-art-225",
+        "br-cf-1988-permanente-art-186",
+        "br-cf-1988-permanente-art-23",
+        "br-cf-1988-permanente-art-24",
+        "br-cf-1988-permanente-art-220",
+        "br-cf-1988-permanente-art-174",
+        "br-cf-1988-permanente-art-170",
+        "br-cf-1988-permanente-art-200",
+        "br-cf-1988-permanente-art-145",
+        "br-cf-1988-permanente-art-239"
+      ],
+      "metricas": {
+        "recall@10": 0.7142857142857143,
+        "recall@5": 0.5714285714285714,
+        "ndcg@10": 0.8397886907875249,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "punicao-poluir-rio",
+      "tipo": "parafrase",
+      "ranking": [
+        "br-cf-1988-permanente-art-242",
+        "br-cf-1988-adct-art-8",
+        "br-cf-1988-permanente-art-216",
+        "br-cf-1988-permanente-art-60",
+        "br-cf-1988-permanente-art-213",
+        "br-cf-1988-permanente-art-136",
+        "br-cf-1988-permanente-art-176",
+        "br-cf-1988-adct-art-136",
+        "br-cf-1988-permanente-art-8",
+        "br-cf-1988-permanente-art-146"
+      ],
+      "metricas": {
+        "recall@10": 0.0,
+        "recall@5": 0.0,
+        "ndcg@10": 0.0,
+        "rr": 0.0
+      }
+    },
+    {
+      "id": "ferias-sem-um-ano",
+      "tipo": "pergunta",
+      "ranking": [
+        "br-cf-1988-permanente-art-28",
+        "br-cf-1988-permanente-art-82",
+        "br-cf-1988-permanente-art-201",
+        "br-cf-1988-adct-art-43",
+        "br-cf-1988-permanente-art-7",
+        "br-cf-1988-permanente-art-109",
+        "br-cf-1988-adct-art-26",
+        "br-cf-1988-adct-art-79",
+        "br-cf-1988-permanente-art-6",
+        "br-cf-1988-adct-art-10"
+      ],
+      "metricas": {
+        "recall@10": 0.3333333333333333,
+        "recall@5": 0.3333333333333333,
+        "ndcg@10": 0.24711688711205218,
+        "rr": 0.2
+      }
+    },
+    {
+      "id": "aborto-defeito-congenito",
+      "tipo": "parafrase",
+      "ranking": [
+        "br-cf-1988-adct-art-78",
+        "br-cf-1988-adct-art-69",
+        "br-cf-1988-permanente-art-146",
+        "br-cf-1988-permanente-art-128",
+        "br-cf-1988-permanente-art-236",
+        "br-cf-1988-permanente-art-98",
+        "br-cf-1988-permanente-art-49",
+        "br-cf-1988-permanente-art-173",
+        "br-cf-1988-permanente-art-199",
+        "br-cf-1988-permanente-art-8"
+      ],
+      "metricas": {
+        "recall@10": 0.0,
+        "recall@5": 0.0,
+        "ndcg@10": 0.0,
+        "rr": 0.0
+      }
+    },
+    {
+      "id": "mentir-para-nao-se-incriminar",
+      "tipo": "parafrase",
+      "ranking": [
+        "br-cf-1988-permanente-art-72",
+        "br-cf-1988-permanente-art-20",
+        "br-cf-1988-permanente-art-142",
+        "br-cf-1988-adct-art-78",
+        "br-cf-1988-adct-art-13",
+        "br-cf-1988-permanente-art-78",
+        "br-cf-1988-permanente-art-105",
+        "br-cf-1988-permanente-art-220",
+        "br-cf-1988-adct-art-4",
+        "br-cf-1988-permanente-art-109"
+      ],
+      "metricas": {
+        "recall@10": 0.0,
+        "recall@5": 0.0,
+        "ndcg@10": 0.0,
+        "rr": 0.0
+      }
+    },
+    {
+      "id": "nascido-no-exterior-presidente",
+      "tipo": "pergunta",
+      "ranking": [
+        "br-cf-1988-permanente-art-12",
+        "br-cf-1988-adct-art-95",
+        "br-cf-1988-permanente-art-176",
+        "br-cf-1988-permanente-art-87",
+        "br-cf-1988-permanente-art-66",
+        "br-cf-1988-permanente-art-83",
+        "br-cf-1988-adct-art-63",
+        "br-cf-1988-permanente-art-78",
+        "br-cf-1988-permanente-art-109",
+        "br-cf-1988-permanente-art-235"
+      ],
+      "metricas": {
+        "recall@10": 0.6666666666666666,
+        "recall@5": 0.6666666666666666,
+        "ndcg@10": 0.8403030283801005,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "moradia-por-tempo-de-ocupacao",
+      "tipo": "parafrase",
+      "ranking": [
+        "br-cf-1988-permanente-art-231",
+        "br-cf-1988-permanente-art-6",
+        "br-cf-1988-permanente-art-183",
+        "br-cf-1988-permanente-art-136",
+        "br-cf-1988-permanente-art-54",
+        "br-cf-1988-permanente-art-201",
+        "br-cf-1988-permanente-art-191",
+        "br-cf-1988-permanente-art-7",
+        "br-cf-1988-permanente-art-41",
+        "br-cf-1988-adct-art-68"
+      ],
+      "metricas": {
+        "recall@10": 1.0,
+        "recall@5": 0.6666666666666666,
+        "ndcg@10": 0.6107608260955816,
+        "rr": 0.5
+      }
+    },
+    {
+      "id": "impedido-de-ir-e-vir",
+      "tipo": "parafrase",
+      "ranking": [
+        "br-cf-1988-permanente-art-78",
+        "br-cf-1988-permanente-art-36",
+        "br-cf-1988-adct-art-64",
+        "br-cf-1988-adct-art-28",
+        "br-cf-1988-permanente-art-220",
+        "br-cf-1988-permanente-art-27",
+        "br-cf-1988-permanente-art-80",
+        "br-cf-1988-permanente-art-160",
+        "br-cf-1988-adct-art-4",
+        "br-cf-1988-permanente-art-79"
+      ],
+      "metricas": {
+        "recall@10": 0.0,
+        "recall@5": 0.0,
+        "ndcg@10": 0.0,
+        "rr": 0.0
+      }
+    },
+    {
+      "id": "escola-publica-mensalidade",
+      "tipo": "parafrase",
+      "ranking": [
+        "br-cf-1988-adct-art-54",
+        "br-cf-1988-permanente-art-213",
+        "br-cf-1988-permanente-art-208",
+        "br-cf-1988-permanente-art-39",
+        "br-cf-1988-adct-art-64",
+        "br-cf-1988-permanente-art-206",
+        "br-cf-1988-permanente-art-37",
+        "br-cf-1988-permanente-art-93",
+        "br-cf-1988-adct-art-125",
+        "br-cf-1988-permanente-art-153"
+      ],
+      "metricas": {
+        "recall@10": 0.6,
+        "recall@5": 0.4,
+        "ndcg@10": 0.4668515165760813,
+        "rr": 0.5
+      }
+    },
+    {
+      "id": "protecao-aos-idosos",
+      "tipo": "tema",
+      "ranking": [
+        "br-cf-1988-permanente-art-203",
+        "br-cf-1988-permanente-art-230",
+        "br-cf-1988-permanente-art-77",
+        "br-cf-1988-permanente-art-24",
+        "br-cf-1988-permanente-art-196",
+        "br-cf-1988-permanente-art-226",
+        "br-cf-1988-permanente-preambulo",
+        "br-cf-1988-permanente-art-6",
+        "br-cf-1988-permanente-art-174",
+        "br-cf-1988-permanente-art-200"
+      ],
+      "metricas": {
+        "recall@10": 0.4,
+        "recall@5": 0.4,
+        "ndcg@10": 0.49392169351461673,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "servico-militar",
+      "tipo": "tema",
+      "ranking": [
+        "br-cf-1988-permanente-art-143",
+        "br-cf-1988-adct-art-89",
+        "br-cf-1988-permanente-art-142",
+        "br-cf-1988-permanente-art-144",
+        "br-cf-1988-permanente-art-42",
+        "br-cf-1988-permanente-art-125",
+        "br-cf-1988-permanente-art-122",
+        "br-cf-1988-permanente-art-124",
+        "br-cf-1988-permanente-art-21",
+        "br-cf-1988-permanente-art-22"
+      ],
+      "metricas": {
+        "recall@10": 0.25,
+        "recall@5": 0.25,
+        "ndcg@10": 0.5615443777322888,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "punido-por-algo-que-nao-era-crime",
+      "tipo": "pergunta",
+      "ranking": [
+        "br-cf-1988-permanente-art-109",
+        "br-cf-1988-permanente-art-86",
+        "br-cf-1988-permanente-art-66",
+        "br-cf-1988-permanente-art-78",
+        "br-cf-1988-adct-art-8",
+        "br-cf-1988-permanente-art-5",
+        "br-cf-1988-permanente-art-12",
+        "br-cf-1988-permanente-art-220",
+        "br-cf-1988-permanente-art-53",
+        "br-cf-1988-permanente-art-139"
+      ],
+      "metricas": {
+        "recall@10": 1.0,
+        "recall@5": 0.0,
+        "ndcg@10": 0.3562071871080222,
+        "rr": 0.16666666666666666
+      }
+    },
+    {
+      "id": "preso-pode-votar",
+      "tipo": "parafrase",
+      "ranking": [
+        "br-cf-1988-permanente-art-53",
+        "br-cf-1988-permanente-art-136",
+        "br-cf-1988-permanente-art-5",
+        "br-cf-1988-permanente-art-60",
+        "br-cf-1988-permanente-art-97",
+        "br-cf-1988-adct-art-39",
+        "br-cf-1988-adct-art-11",
+        "br-cf-1988-permanente-art-8",
+        "br-cf-1988-permanente-art-77",
+        "br-cf-1988-permanente-art-52"
+      ],
+      "metricas": {
+        "recall@10": 0.3333333333333333,
+        "recall@5": 0.3333333333333333,
+        "ndcg@10": 0.15969697161989949,
+        "rr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "lei-municipal-contra-estadual",
+      "tipo": "pergunta",
+      "ranking": [
+        "br-cf-1988-adct-art-11",
+        "br-cf-1988-permanente-art-18",
+        "br-cf-1988-permanente-art-242",
+        "br-cf-1988-permanente-art-103-A",
+        "br-cf-1988-permanente-art-35",
+        "br-cf-1988-permanente-art-31",
+        "br-cf-1988-permanente-art-212",
+        "br-cf-1988-adct-art-86",
+        "br-cf-1988-adct-art-127",
+        "br-cf-1988-permanente-art-182"
+      ],
+      "metricas": {
+        "recall@10": 0.2,
+        "recall@5": 0.2,
+        "ndcg@10": 0.15979138559512832,
+        "rr": 0.5
+      }
+    },
+    {
+      "id": "votar-menor-de-18",
+      "tipo": "pergunta",
+      "ranking": [
+        "br-cf-1988-adct-art-3",
+        "br-cf-1988-permanente-art-28",
+        "br-cf-1988-adct-art-80",
+        "br-cf-1988-permanente-art-14",
+        "br-cf-1988-permanente-art-52",
+        "br-cf-1988-adct-art-78",
+        "br-cf-1988-permanente-art-98",
+        "br-cf-1988-permanente-art-78",
+        "br-cf-1988-permanente-art-77",
+        "br-cf-1988-permanente-art-60"
+      ],
+      "metricas": {
+        "recall@10": 1.0,
+        "recall@5": 1.0,
+        "ndcg@10": 0.43067655807339306,
+        "rr": 0.25
+      }
+    },
+    {
+      "id": "terras-indigenas",
+      "tipo": "tema",
+      "ranking": [
+        "br-cf-1988-permanente-art-231",
+        "br-cf-1988-adct-art-67",
+        "br-cf-1988-permanente-art-176",
+        "br-cf-1988-permanente-art-49",
+        "br-cf-1988-permanente-art-188",
+        "br-cf-1988-adct-art-51",
+        "br-cf-1988-adct-art-68",
+        "br-cf-1988-permanente-art-210",
+        "br-cf-1988-permanente-art-191",
+        "br-cf-1988-permanente-art-26"
+      ],
+      "metricas": {
+        "recall@10": 0.8,
+        "recall@5": 0.8,
+        "ndcg@10": 0.9020243604942442,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "orcamento-federal-saude",
+      "tipo": "tema",
+      "ranking": [
+        "br-cf-1988-permanente-art-198",
+        "br-cf-1988-adct-art-55",
+        "br-cf-1988-permanente-art-166",
+        "br-cf-1988-adct-art-137",
+        "br-cf-1988-adct-art-71",
+        "br-cf-1988-permanente-art-195",
+        "br-cf-1988-permanente-art-99",
+        "br-cf-1988-permanente-art-6",
+        "br-cf-1988-permanente-art-167",
+        "br-cf-1988-permanente-art-24"
+      ],
+      "metricas": {
+        "recall@10": 0.875,
+        "recall@5": 0.625,
+        "ndcg@10": 0.9297929331431987,
+        "rr": 1.0
+      }
+    }
+  ]
+}
