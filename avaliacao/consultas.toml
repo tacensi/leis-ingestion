@@ -26,7 +26,8 @@
 #      no julgamento com o comentário "# pool vN".
 #   4. Consulta medida não muda mais: se estiver ruim, crie outra.
 #
-# Meta da v1: 24 consultas, 6 de cada tipo.
+# Meta da v1: 24 consultas, 6 de cada tipo. Na v2 foram para 48 (literal 9,
+# parafrase 16, pergunta 15, tema 8).
 #
 #   uv run leis-ingestion avaliar --saida avaliacao/resultados/v1.json
 #
@@ -493,3 +494,385 @@ texto = "orçamento federal para a saúde"
 "br-cf-1988-permanente-art-99" = 0   # pool v1
 "br-cf-1988-permanente-art-6" = 0    # pool v1
 "br-cf-1988-permanente-art-24" = 0   # pool v1
+
+# ---------------------------------------------------------------------------
+# Consultas da v2 (29–30/11/2026): mais 24, com foco em parafrase e pergunta,
+# escritas antes de qualquer rodada semântica. Julgadas lendo a CF numa página
+# com candidatos levantados na leitura e por termo (não pelo BM25).
+# ---------------------------------------------------------------------------
+
+[[consultas]]
+id = "habeas-corpus-condenado"
+tipo = "literal"
+texto = "direito a habeas corpus a condenado"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-5" = 2
+"br-cf-1988-permanente-art-142" = 1
+"br-cf-1988-permanente-art-102" = 1
+"br-cf-1988-permanente-art-105" = 1
+"br-cf-1988-permanente-art-108" = 1
+"br-cf-1988-permanente-art-109" = 1
+"br-cf-1988-permanente-art-121" = 1
+"br-cf-1988-permanente-art-114" = 0
+"br-cf-1988-permanente-art-139" = 0
+
+[[consultas]]
+id = "sigilo-correspondencia"
+tipo = "parafrase"
+texto = "direito de manter minhas cartas em segredo"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-5" = 2
+"br-cf-1988-permanente-art-136" = 1
+"br-cf-1988-permanente-art-139" = 1
+"br-cf-1988-permanente-art-93" = 0
+"br-cf-1988-adct-art-8" = 0
+
+[[consultas]]
+id = "trabalho-infantil"
+tipo = "parafrase"
+texto = "contratar crianças para emprego"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-7" = 2
+"br-cf-1988-permanente-art-227" = 2
+"br-cf-1988-permanente-art-158" = 0
+"br-cf-1988-permanente-art-14" = 0
+"br-cf-1988-permanente-art-203" = 0
+"br-cf-1988-permanente-art-206" = 0
+"br-cf-1988-permanente-art-208" = 0
+"br-cf-1988-permanente-art-210" = 0
+
+[[consultas]]
+id = "impeachment-politicos"
+tipo = "parafrase"
+texto = "qualquer político pode sofrer impeachment?"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-52" = 2
+"br-cf-1988-permanente-art-85" = 2
+"br-cf-1988-permanente-art-86" = 2
+"br-cf-1988-permanente-art-51" = 1
+"br-cf-1988-permanente-art-55" = 1
+"br-cf-1988-permanente-art-102" = 1
+"br-cf-1988-permanente-art-29-A" = 0
+"br-cf-1988-permanente-art-50" = 0
+"br-cf-1988-permanente-art-100" = 0
+"br-cf-1988-permanente-art-167" = 0
+"br-cf-1988-permanente-art-212-A" = 0
+
+[[consultas]]
+id = "expropriacao-plantio-drogas"
+tipo = "parafrase"
+texto = "posso perder minha terra se usa-la pra plantar maconha?"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-243" = 2
+"br-cf-1988-permanente-art-5" = 1
+"br-cf-1988-permanente-art-184" = 0
+"br-cf-1988-permanente-art-144" = 0
+"br-cf-1988-permanente-art-227" = 0
+
+[[consultas]]
+id = "naturalizacao-estrangeiro"
+tipo = "pergunta"
+texto = "estrangeiro pode se naturalizar brasileiro?"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-12" = 2
+"br-cf-1988-permanente-art-22" = 1
+"br-cf-1988-permanente-art-109" = 1
+"br-cf-1988-permanente-art-5" = 1
+"br-cf-1988-permanente-art-14" = 0
+"br-cf-1988-permanente-art-15" = 0
+"br-cf-1988-permanente-art-62" = 0
+"br-cf-1988-permanente-art-68" = 0
+
+[[consultas]]
+id = "policia-qual-esfera"
+tipo = "pergunta"
+texto = "a polícia é competência de que esfera?"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-144" = 2
+"br-cf-1988-permanente-art-21" = 1
+"br-cf-1988-permanente-art-22" = 1
+"br-cf-1988-permanente-art-24" = 1
+"br-cf-1988-permanente-art-42" = 1
+"br-cf-1988-permanente-art-32" = 1
+"br-cf-1988-permanente-art-27" = 1
+"br-cf-1988-permanente-art-129" = 0
+"br-cf-1988-adct-art-89" = 0
+"br-cf-1988-permanente-art-5" = 0
+"br-cf-1988-permanente-art-40" = 0
+"br-cf-1988-permanente-art-51" = 0
+
+[[consultas]]
+id = "direito-aposentadoria"
+tipo = "tema"
+texto = "direito a aposentadoria"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-40" = 2
+"br-cf-1988-permanente-art-201" = 2
+"br-cf-1988-permanente-art-7" = 1
+"br-cf-1988-permanente-art-202" = 1
+"br-cf-1988-permanente-art-93" = 1
+"br-cf-1988-permanente-art-129" = 1
+"br-cf-1988-permanente-art-142" = 1
+"br-cf-1988-permanente-art-37" = 0
+"br-cf-1988-permanente-art-149" = 0
+"br-cf-1988-permanente-art-8" = 0
+"br-cf-1988-permanente-art-61" = 0
+"br-cf-1988-permanente-art-71" = 0
+"br-cf-1988-permanente-art-73" = 0
+"br-cf-1988-permanente-art-95" = 0
+"br-cf-1988-permanente-art-100" = 0
+"br-cf-1988-permanente-art-194" = 0
+"br-cf-1988-permanente-art-195" = 0
+
+[[consultas]]
+id = "salario-minimo"
+tipo = "literal"
+texto = "definição do salário mínimo"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-7" = 2
+"br-cf-1988-permanente-art-39" = 1
+"br-cf-1988-permanente-art-201" = 1
+"br-cf-1988-permanente-art-203" = 0
+"br-cf-1988-permanente-art-239" = 0
+"br-cf-1988-permanente-art-167" = 0
+
+[[consultas]]
+id = "idade-aposentadoria"
+tipo = "pergunta"
+texto = "com que idade é possível se aposentar?"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-201" = 2
+"br-cf-1988-permanente-art-40" = 2
+"br-cf-1988-permanente-art-142" = 0
+"br-cf-1988-permanente-art-7" = 0
+"br-cf-1988-permanente-art-37" = 0
+"br-cf-1988-permanente-art-149" = 0
+"br-cf-1988-permanente-art-73" = 0
+"br-cf-1988-permanente-art-100" = 0
+"br-cf-1988-permanente-art-208" = 0
+
+[[consultas]]
+id = "cpi-prisao"
+tipo = "parafrase"
+texto = "a cpi pode mandar prender alguém?"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-58" = 2
+"br-cf-1988-permanente-art-5" = 2
+"br-cf-1988-permanente-art-136" = 0
+"br-cf-1988-permanente-art-53" = 0
+"br-cf-1988-permanente-art-86" = 0
+"br-cf-1988-adct-art-26" = 0
+
+[[consultas]]
+id = "uniao-estavel-familia"
+tipo = "parafrase"
+texto = "casal que mora junto sem casar é considerado família?"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-226" = 2
+"br-cf-1988-permanente-art-227" = 0
+"br-cf-1988-permanente-art-98" = 0
+"br-cf-1988-permanente-art-239" = 0
+
+[[consultas]]
+id = "imunidade-deputado"
+tipo = "pergunta"
+texto = "deputado federal tem imunidade na justiça?"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-53" = 2
+"br-cf-1988-permanente-art-102" = 1
+"br-cf-1988-permanente-art-27" = 0
+"br-cf-1988-permanente-art-5" = 0
+"br-cf-1988-permanente-art-149-B" = 0
+"br-cf-1988-permanente-art-156-A" = 0
+"br-cf-1988-permanente-art-133" = 0
+"br-cf-1988-permanente-art-156" = 0
+
+[[consultas]]
+id = "estado-de-sitio-quem"
+tipo = "pergunta"
+texto = "quem pode instituir estado de sítio?"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-137" = 2
+"br-cf-1988-permanente-art-84" = 1
+"br-cf-1988-permanente-art-49" = 1
+"br-cf-1988-permanente-art-90" = 1
+"br-cf-1988-permanente-art-91" = 1
+"br-cf-1988-permanente-art-138" = 1
+"br-cf-1988-permanente-art-21" = 1
+"br-cf-1988-permanente-art-57" = 1
+"br-cf-1988-permanente-art-139" = 0
+"br-cf-1988-permanente-art-136" = 0
+"br-cf-1988-permanente-art-141" = 0
+"br-cf-1988-permanente-art-53" = 0
+"br-cf-1988-permanente-art-60" = 0
+"br-cf-1988-permanente-art-140" = 0
+
+[[consultas]]
+id = "medida-provisoria-lei"
+tipo = "pergunta"
+texto = "medida provisória vale mais que uma lei?"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-62" = 2
+"br-cf-1988-permanente-art-59" = 1
+"br-cf-1988-permanente-art-84" = 1
+"br-cf-1988-permanente-art-246" = 0
+"br-cf-1988-permanente-art-25" = 0
+"br-cf-1988-permanente-art-57" = 0
+"br-cf-1988-adct-art-25" = 0
+
+[[consultas]]
+id = "liberdade-religiosa"
+tipo = "tema"
+texto = "liberdade religiosa"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-5" = 2
+"br-cf-1988-permanente-art-19" = 2
+"br-cf-1988-permanente-art-150" = 1
+"br-cf-1988-permanente-art-143" = 1
+"br-cf-1988-permanente-art-210" = 1
+"br-cf-1988-permanente-art-226" = 1
+"br-cf-1988-permanente-art-213" = 0
+"br-cf-1988-permanente-art-155" = 0
+"br-cf-1988-permanente-art-156" = 0
+"br-cf-1988-permanente-art-231" = 0
+
+[[consultas]]
+id = "direito-do-consumidor"
+tipo = "tema"
+texto = "direito do consumidor"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-5" = 2
+"br-cf-1988-permanente-art-170" = 2
+"br-cf-1988-permanente-art-24" = 1
+"br-cf-1988-permanente-art-150" = 1
+"br-cf-1988-adct-art-48" = 1
+"br-cf-1988-permanente-art-175" = 0
+"br-cf-1988-permanente-art-220" = 0
+"br-cf-1988-permanente-art-155" = 0
+"br-cf-1988-permanente-art-156-A" = 0
+"br-cf-1988-permanente-art-239" = 0
+"br-cf-1988-adct-art-97" = 0
+"br-cf-1988-adct-art-99" = 0
+"br-cf-1988-adct-art-101" = 0
+"br-cf-1988-adct-art-107-A" = 0
+
+[[consultas]]
+id = "desapropriacao-unico-imovel"
+tipo = "pergunta"
+texto = "a justiça pode desapropriar meu único imóvel?"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-5" = 2
+"br-cf-1988-permanente-art-185" = 2
+"br-cf-1988-permanente-art-182" = 1
+"br-cf-1988-permanente-art-184" = 1
+"br-cf-1988-permanente-art-22" = 0
+"br-cf-1988-permanente-art-216" = 0
+"br-cf-1988-adct-art-78" = 0
+"br-cf-1988-adct-art-103" = 0
+
+[[consultas]]
+id = "concurso-publico-obrigatorio"
+tipo = "pergunta"
+texto = "pra trabalhar em qualquer cargo público tem que fazer concurso público?"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-37" = 2
+"br-cf-1988-permanente-art-41" = 1
+"br-cf-1988-adct-art-19" = 1
+"br-cf-1988-permanente-art-94" = 1
+"br-cf-1988-permanente-art-101" = 1
+"br-cf-1988-permanente-art-28" = 0
+"br-cf-1988-permanente-art-93" = 0
+"br-cf-1988-permanente-art-127" = 0
+"br-cf-1988-permanente-art-129" = 0
+"br-cf-1988-permanente-art-131" = 0
+"br-cf-1988-permanente-art-132" = 0
+"br-cf-1988-permanente-art-134" = 0
+
+[[consultas]]
+id = "imposto-seletivo-produtos"
+tipo = "parafrase"
+texto = "sobre quais produtos incide o imposto seletivo?"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-153" = 2
+"br-cf-1988-adct-art-126" = 1
+"br-cf-1988-permanente-art-155" = 0
+"br-cf-1988-permanente-art-40" = 0
+"br-cf-1988-permanente-art-194" = 0
+"br-cf-1988-permanente-art-198" = 0
+"br-cf-1988-permanente-art-201" = 0
+
+[[consultas]]
+id = "imposto-doacao-imovel"
+tipo = "pergunta"
+texto = "incide imposto na doação de imóveis?"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-155" = 2
+"br-cf-1988-permanente-art-156" = 1
+"br-cf-1988-adct-art-74" = 0
+"br-cf-1988-adct-art-75" = 0
+"br-cf-1988-adct-art-84" = 0
+
+[[consultas]]
+id = "preso-por-engano-indenizacao"
+tipo = "parafrase"
+texto = "alguém preso por engano pode pedir indenizção ao estado?"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-5" = 2
+"br-cf-1988-permanente-art-37" = 1
+"br-cf-1988-permanente-art-7" = 0
+"br-cf-1988-permanente-art-182" = 0
+"br-cf-1988-permanente-art-184" = 0
+"br-cf-1988-permanente-art-41" = 0
+"br-cf-1988-permanente-art-57" = 0
+"br-cf-1988-permanente-art-100" = 0
+
+[[consultas]]
+id = "naturalizacao-lingua-portuguesa"
+tipo = "parafrase"
+texto = "pessoa nascida em país que fala português pode ter naturalidade brasileira?"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-12" = 2
+"br-cf-1988-permanente-art-22" = 1
+"br-cf-1988-permanente-art-109" = 1
+"br-cf-1988-permanente-art-222" = 0
+"br-cf-1988-permanente-art-5" = 0
+"br-cf-1988-permanente-art-13" = 0
+"br-cf-1988-permanente-art-15" = 0
+"br-cf-1988-permanente-art-210" = 0
+
+[[consultas]]
+id = "casamento-religioso-efeito-civil"
+tipo = "literal"
+texto = "efeito civil do casamento religioso"
+
+[consultas.relevantes]
+"br-cf-1988-permanente-art-226" = 2
+"br-cf-1988-permanente-art-5" = 0
+"br-cf-1988-permanente-art-19" = 0
+"br-cf-1988-permanente-art-98" = 0
+"br-cf-1988-permanente-art-143" = 0
+"br-cf-1988-permanente-art-150" = 0
+"br-cf-1988-permanente-art-155" = 0
