@@ -516,6 +516,8 @@ texto = "direito a habeas corpus a condenado"
 "br-cf-1988-permanente-art-121" = 1
 "br-cf-1988-permanente-art-114" = 0
 "br-cf-1988-permanente-art-139" = 0
+"br-cf-1988-permanente-art-15" = 0   # pool v3
+"br-cf-1988-permanente-art-55" = 0   # pool v3
 
 [[consultas]]
 id = "sigilo-correspondencia"
@@ -528,6 +530,16 @@ texto = "direito de manter minhas cartas em segredo"
 "br-cf-1988-permanente-art-139" = 1
 "br-cf-1988-permanente-art-93" = 0
 "br-cf-1988-adct-art-8" = 0
+"br-cf-1988-permanente-art-109" = 0  # pool v3
+"br-cf-1988-adct-art-30" = 0         # pool v3
+"br-cf-1988-permanente-art-175" = 0  # pool v3
+"br-cf-1988-permanente-art-54" = 0   # pool v3
+"br-cf-1988-permanente-art-74" = 0   # pool v3
+"br-cf-1988-permanente-art-14" = 0   # pool v3
+"br-cf-1988-permanente-art-21" = 0   # pool v3
+"br-cf-1988-permanente-art-144" = 0  # pool v3
+"br-cf-1988-permanente-art-8" = 0    # pool v3
+"br-cf-1988-permanente-art-34" = 0   # pool v3
 
 [[consultas]]
 id = "trabalho-infantil"
@@ -543,6 +555,14 @@ texto = "contratar crianças para emprego"
 "br-cf-1988-permanente-art-206" = 0
 "br-cf-1988-permanente-art-208" = 0
 "br-cf-1988-permanente-art-210" = 0
+"br-cf-1988-adct-art-10" = 0         # pool v3
+"br-cf-1988-permanente-art-54" = 0   # pool v3
+"br-cf-1988-adct-art-85" = 0         # pool v3
+"br-cf-1988-permanente-art-160" = 0  # pool v3
+"br-cf-1988-permanente-art-37" = 0   # pool v3
+"br-cf-1988-permanente-art-169" = 0  # pool v3
+"br-cf-1988-permanente-art-202" = 0  # pool v3
+"br-cf-1988-permanente-art-167-A" = 0# pool v3
 
 [[consultas]]
 id = "impeachment-politicos"
@@ -561,6 +581,14 @@ texto = "qualquer político pode sofrer impeachment?"
 "br-cf-1988-permanente-art-100" = 0
 "br-cf-1988-permanente-art-167" = 0
 "br-cf-1988-permanente-art-212-A" = 0
+"br-cf-1988-permanente-art-220" = 0  # pool v3
+"br-cf-1988-adct-art-103" = 0        # pool v3
+"br-cf-1988-adct-art-9" = 0          # pool v3
+"br-cf-1988-adct-art-63" = 0         # pool v3
+"br-cf-1988-permanente-art-182" = 0  # pool v3
+"br-cf-1988-permanente-art-1" = 0    # pool v3
+"br-cf-1988-permanente-art-175" = 0  # pool v3
+"br-cf-1988-permanente-art-5" = 0    # pool v3
 
 [[consultas]]
 id = "expropriacao-plantio-drogas"
@@ -573,6 +601,15 @@ texto = "posso perder minha terra se usa-la pra plantar maconha?"
 "br-cf-1988-permanente-art-184" = 0
 "br-cf-1988-permanente-art-144" = 0
 "br-cf-1988-permanente-art-227" = 0
+"br-cf-1988-permanente-art-20" = 0   # pool v3
+"br-cf-1988-permanente-art-231" = 0  # pool v3
+"br-cf-1988-permanente-art-56" = 0   # pool v3
+"br-cf-1988-permanente-art-28" = 0   # pool v3
+"br-cf-1988-permanente-art-55" = 0   # pool v3
+"br-cf-1988-adct-art-74" = 0         # pool v3
+"br-cf-1988-permanente-art-112" = 0  # pool v3
+"br-cf-1988-permanente-art-188" = 0  # pool v3
+"br-cf-1988-adct-art-67" = 0         # pool v3
 
 [[consultas]]
 id = "naturalizacao-estrangeiro"
@@ -588,6 +625,11 @@ texto = "estrangeiro pode se naturalizar brasileiro?"
 "br-cf-1988-permanente-art-15" = 0
 "br-cf-1988-permanente-art-62" = 0
 "br-cf-1988-permanente-art-68" = 0
+"br-cf-1988-permanente-art-222" = 0  # pool v3
+"br-cf-1988-adct-art-95" = 0         # pool v3
+"br-cf-1988-permanente-art-181" = 0  # pool v3
+"br-cf-1988-adct-art-44" = 0         # pool v3
+"br-cf-1988-permanente-art-178" = 0  # pool v3
 
 [[consultas]]
 id = "policia-qual-esfera"
@@ -607,6 +649,10 @@ texto = "a polícia é competência de que esfera?"
 "br-cf-1988-permanente-art-5" = 0
 "br-cf-1988-permanente-art-40" = 0
 "br-cf-1988-permanente-art-51" = 0
+"br-cf-1988-permanente-art-204" = 0  # pool v3
+"br-cf-1988-adct-art-23" = 0         # pool v3
+"br-cf-1988-permanente-art-157" = 0  # pool v3
+"br-cf-1988-permanente-art-218" = 0  # pool v3
 
 [[consultas]]
 id = "direito-aposentadoria"
@@ -631,6 +677,11 @@ texto = "direito a aposentadoria"
 "br-cf-1988-permanente-art-100" = 0
 "br-cf-1988-permanente-art-194" = 0
 "br-cf-1988-permanente-art-195" = 0
+"br-cf-1988-permanente-art-249" = 0  # pool v3
+"br-cf-1988-adct-art-17" = 0         # pool v3
+"br-cf-1988-adct-art-53" = 1         # pool v3: aposentadoria integral do ex-combatente
+"br-cf-1988-adct-art-21" = 0         # pool v3
+"br-cf-1988-adct-art-8" = 0          # pool v3
 
 [[consultas]]
 id = "salario-minimo"
@@ -644,6 +695,12 @@ texto = "definição do salário mínimo"
 "br-cf-1988-permanente-art-203" = 0
 "br-cf-1988-permanente-art-239" = 0
 "br-cf-1988-permanente-art-167" = 0
+"br-cf-1988-adct-art-92-B" = 0       # pool v3
+"br-cf-1988-permanente-art-212" = 0  # pool v3
+"br-cf-1988-adct-art-87" = 0         # pool v3
+"br-cf-1988-permanente-art-198" = 0  # pool v3
+"br-cf-1988-permanente-art-240" = 0  # pool v3
+"br-cf-1988-permanente-art-146" = 0  # pool v3
 
 [[consultas]]
 id = "idade-aposentadoria"
@@ -660,6 +717,12 @@ texto = "com que idade é possível se aposentar?"
 "br-cf-1988-permanente-art-73" = 0
 "br-cf-1988-permanente-art-100" = 0
 "br-cf-1988-permanente-art-208" = 0
+"br-cf-1988-adct-art-100" = 1        # pool v3: aposentadoria compulsória aos 75 anos (STF e tribunais superiores)
+"br-cf-1988-permanente-art-115" = 0  # pool v3
+"br-cf-1988-permanente-art-107" = 0  # pool v3
+"br-cf-1988-permanente-art-58" = 0   # pool v3
+"br-cf-1988-permanente-art-8" = 0    # pool v3
+"br-cf-1988-permanente-art-89" = 0   # pool v3
 
 [[consultas]]
 id = "cpi-prisao"
@@ -673,6 +736,15 @@ texto = "a cpi pode mandar prender alguém?"
 "br-cf-1988-permanente-art-53" = 0
 "br-cf-1988-permanente-art-86" = 0
 "br-cf-1988-adct-art-26" = 0
+"br-cf-1988-permanente-art-121" = 0  # pool v3
+"br-cf-1988-permanente-art-102" = 0  # pool v3
+"br-cf-1988-permanente-art-105" = 0  # pool v3
+"br-cf-1988-permanente-art-108" = 0  # pool v3
+"br-cf-1988-permanente-art-114" = 0  # pool v3
+"br-cf-1988-permanente-art-109" = 0  # pool v3
+"br-cf-1988-permanente-art-150" = 0  # pool v3
+"br-cf-1988-permanente-art-151" = 0  # pool v3
+"br-cf-1988-permanente-art-152" = 0  # pool v3
 
 [[consultas]]
 id = "uniao-estavel-familia"
@@ -684,6 +756,14 @@ texto = "casal que mora junto sem casar é considerado família?"
 "br-cf-1988-permanente-art-227" = 0
 "br-cf-1988-permanente-art-98" = 0
 "br-cf-1988-permanente-art-239" = 0
+"br-cf-1988-permanente-art-100" = 0  # pool v3
+"br-cf-1988-permanente-art-230" = 0  # pool v3
+"br-cf-1988-adct-art-57" = 0         # pool v3
+"br-cf-1988-permanente-art-5" = 0    # pool v3
+"br-cf-1988-permanente-art-201" = 0  # pool v3
+"br-cf-1988-permanente-art-203" = 0  # pool v3
+"br-cf-1988-permanente-art-43" = 0   # pool v3
+"br-cf-1988-adct-art-97" = 0         # pool v3
 
 [[consultas]]
 id = "imunidade-deputado"
@@ -699,6 +779,13 @@ texto = "deputado federal tem imunidade na justiça?"
 "br-cf-1988-permanente-art-156-A" = 0
 "br-cf-1988-permanente-art-133" = 0
 "br-cf-1988-permanente-art-156" = 0
+"br-cf-1988-permanente-art-92" = 0   # pool v3
+"br-cf-1988-permanente-art-89" = 0   # pool v3
+"br-cf-1988-permanente-art-193" = 0  # pool v3
+"br-cf-1988-permanente-art-73" = 0   # pool v3
+"br-cf-1988-permanente-art-170" = 0  # pool v3
+"br-cf-1988-permanente-art-55" = 0   # pool v3
+"br-cf-1988-permanente-art-229" = 0  # pool v3
 
 [[consultas]]
 id = "estado-de-sitio-quem"
@@ -720,6 +807,8 @@ texto = "quem pode instituir estado de sítio?"
 "br-cf-1988-permanente-art-53" = 0
 "br-cf-1988-permanente-art-60" = 0
 "br-cf-1988-permanente-art-140" = 0
+"br-cf-1988-permanente-art-216" = 0  # pool v3
+"br-cf-1988-adct-art-64" = 0         # pool v3
 
 [[consultas]]
 id = "medida-provisoria-lei"
@@ -734,6 +823,10 @@ texto = "medida provisória vale mais que uma lei?"
 "br-cf-1988-permanente-art-25" = 0
 "br-cf-1988-permanente-art-57" = 0
 "br-cf-1988-adct-art-25" = 0
+"br-cf-1988-permanente-art-102" = 0  # pool v3
+"br-cf-1988-permanente-art-17" = 0   # pool v3
+"br-cf-1988-permanente-art-77" = 0   # pool v3
+"br-cf-1988-adct-art-74" = 0         # pool v3
 
 [[consultas]]
 id = "liberdade-religiosa"
@@ -751,6 +844,11 @@ texto = "liberdade religiosa"
 "br-cf-1988-permanente-art-155" = 0
 "br-cf-1988-permanente-art-156" = 0
 "br-cf-1988-permanente-art-231" = 0
+"br-cf-1988-permanente-art-139" = 0  # pool v3
+"br-cf-1988-permanente-preambulo" = 0# pool v3
+"br-cf-1988-permanente-art-206" = 0  # pool v3
+"br-cf-1988-permanente-art-227" = 0  # pool v3
+"br-cf-1988-permanente-art-220" = 0  # pool v3
 
 [[consultas]]
 id = "direito-do-consumidor"
@@ -772,6 +870,8 @@ texto = "direito do consumidor"
 "br-cf-1988-adct-art-99" = 0
 "br-cf-1988-adct-art-101" = 0
 "br-cf-1988-adct-art-107-A" = 0
+"br-cf-1988-permanente-art-6" = 0    # pool v3
+"br-cf-1988-adct-art-9" = 0          # pool v3
 
 [[consultas]]
 id = "desapropriacao-unico-imovel"
@@ -787,6 +887,11 @@ texto = "a justiça pode desapropriar meu único imóvel?"
 "br-cf-1988-permanente-art-216" = 0
 "br-cf-1988-adct-art-78" = 0
 "br-cf-1988-adct-art-103" = 0
+"br-cf-1988-permanente-art-191" = 0  # pool v3
+"br-cf-1988-permanente-art-156" = 0  # pool v3
+"br-cf-1988-permanente-art-125" = 0  # pool v3
+"br-cf-1988-permanente-art-124" = 0  # pool v3
+"br-cf-1988-permanente-art-183" = 0  # pool v3
 
 [[consultas]]
 id = "concurso-publico-obrigatorio"
@@ -806,6 +911,11 @@ texto = "pra trabalhar em qualquer cargo público tem que fazer concurso públic
 "br-cf-1988-permanente-art-131" = 0
 "br-cf-1988-permanente-art-132" = 0
 "br-cf-1988-permanente-art-134" = 0
+"br-cf-1988-permanente-art-8" = 0    # pool v3
+"br-cf-1988-permanente-art-235" = 0  # pool v3
+"br-cf-1988-permanente-art-20" = 0   # pool v3
+"br-cf-1988-permanente-art-92" = 0   # pool v3
+"br-cf-1988-permanente-art-206" = 0  # pool v3
 
 [[consultas]]
 id = "imposto-seletivo-produtos"
@@ -820,6 +930,14 @@ texto = "sobre quais produtos incide o imposto seletivo?"
 "br-cf-1988-permanente-art-194" = 0
 "br-cf-1988-permanente-art-198" = 0
 "br-cf-1988-permanente-art-201" = 0
+"br-cf-1988-permanente-art-156" = 0  # pool v3
+"br-cf-1988-permanente-art-149" = 0  # pool v3
+"br-cf-1988-permanente-art-157" = 0  # pool v3
+"br-cf-1988-permanente-art-159" = 0  # pool v3
+"br-cf-1988-adct-art-80" = 0         # pool v3
+"br-cf-1988-permanente-art-158" = 0  # pool v3
+"br-cf-1988-adct-art-72" = 0         # pool v3
+"br-cf-1988-adct-art-82" = 0         # pool v3
 
 [[consultas]]
 id = "imposto-doacao-imovel"
@@ -832,6 +950,14 @@ texto = "incide imposto na doação de imóveis?"
 "br-cf-1988-adct-art-74" = 0
 "br-cf-1988-adct-art-75" = 0
 "br-cf-1988-adct-art-84" = 0
+"br-cf-1988-permanente-art-158" = 0  # pool v3
+"br-cf-1988-permanente-art-184" = 0  # pool v3
+"br-cf-1988-adct-art-49" = 0         # pool v3
+"br-cf-1988-permanente-art-149" = 0  # pool v3
+"br-cf-1988-permanente-art-182" = 0  # pool v3
+"br-cf-1988-permanente-art-150" = 0  # pool v3
+"br-cf-1988-permanente-art-189" = 0  # pool v3
+"br-cf-1988-permanente-art-191" = 0  # pool v3
 
 [[consultas]]
 id = "preso-por-engano-indenizacao"
@@ -847,6 +973,14 @@ texto = "alguém preso por engano pode pedir indenizção ao estado?"
 "br-cf-1988-permanente-art-41" = 0
 "br-cf-1988-permanente-art-57" = 0
 "br-cf-1988-permanente-art-100" = 0
+"br-cf-1988-permanente-art-53" = 0   # pool v3
+"br-cf-1988-permanente-art-136" = 0  # pool v3
+"br-cf-1988-permanente-art-137" = 0  # pool v3
+"br-cf-1988-permanente-art-50" = 0   # pool v3
+"br-cf-1988-adct-art-9" = 0          # pool v3
+"br-cf-1988-adct-art-134" = 0        # pool v3
+"br-cf-1988-permanente-art-12" = 0   # pool v3
+"br-cf-1988-permanente-art-102" = 0  # pool v3
 
 [[consultas]]
 id = "naturalizacao-lingua-portuguesa"
@@ -862,6 +996,14 @@ texto = "pessoa nascida em país que fala português pode ter naturalidade brasi
 "br-cf-1988-permanente-art-13" = 0
 "br-cf-1988-permanente-art-15" = 0
 "br-cf-1988-permanente-art-210" = 0
+"br-cf-1988-adct-art-95" = 0         # pool v3
+"br-cf-1988-permanente-art-149" = 0  # pool v3
+"br-cf-1988-adct-art-52" = 0         # pool v3
+"br-cf-1988-permanente-art-177" = 0  # pool v3
+"br-cf-1988-permanente-art-181" = 0  # pool v3
+"br-cf-1988-permanente-art-155" = 0  # pool v3
+"br-cf-1988-adct-art-44" = 0         # pool v3
+"br-cf-1988-permanente-art-235" = 0  # pool v3
 
 [[consultas]]
 id = "casamento-religioso-efeito-civil"
@@ -876,3 +1018,9 @@ texto = "efeito civil do casamento religioso"
 "br-cf-1988-permanente-art-143" = 0
 "br-cf-1988-permanente-art-150" = 0
 "br-cf-1988-permanente-art-155" = 0
+"br-cf-1988-permanente-art-15" = 0   # pool v3
+"br-cf-1988-adct-art-119" = 0        # pool v3
+"br-cf-1988-permanente-art-210" = 0  # pool v3
+"br-cf-1988-adct-art-8" = 0          # pool v3
+"br-cf-1988-permanente-art-245" = 0  # pool v3
+"br-cf-1988-permanente-art-189" = 0  # pool v3
