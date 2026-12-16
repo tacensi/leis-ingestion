@@ -1,21 +1,24 @@
 """Linha de comando: `uv run leis-ingestion <comando>`.
 
 Ordem normal: baixar → parsear → validar → ingerir → avaliar.
+Busca semântica (v2): indexar --modelo X → avaliar --modelo X.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from datetime import date
 from pathlib import Path
 
-from leis_ingestion import avaliacao, carga, fontes, jsonl, pipeline, valida
+from leis_ingestion import avaliacao, busca, carga, fontes, jsonl, pipeline, valida
 from leis_ingestion.config import Config, carregar
 from leis_ingestion.modelo import Documento
 
 SAIDA_PADRAO = Path("dados/documentos.jsonl")
+MODELOS_PADRAO = Path("modelos.toml")
 
 
 def cmd_baixar(config: Config, args: argparse.Namespace) -> int:
@@ -81,10 +84,59 @@ def cmd_ingerir(config: Config, args: argparse.Namespace) -> int:
     return 0
 
 
+def _presets(args: argparse.Namespace):
+    """(todos os presets do modelos.toml, o preset de --modelo)."""
+    # Imports dentro das funções da v2: embeddings traz o numpy (e o PyTorch,
+    # sob demanda), que os comandos da v1 não precisam carregar.
+    from leis_ingestion import embeddings
+
+    presets = embeddings.ler_modelos(args.modelos)
+    if args.modelo not in presets:
+        raise SystemExit(f"modelo {args.modelo!r} não está em {args.modelos}; opções: {', '.join(presets)}")
+    return presets, presets[args.modelo]
+
+
+def cmd_indexar(config: Config, args: argparse.Namespace) -> int:
+    from leis_ingestion import pedacos, semantica
+
+    presets, preset = _presets(args)
+    limites = pedacos.limites(presets.values())
+    resultado, n_pedacos, do_cache = semantica.indexar(
+        carga.cliente(config), list(jsonl.ler(args.entrada)), preset, limites,
+        alias=config.indice, pasta_cache=config.dados / "vetores", recriar=args.recriar,
+    )
+    origem = "do cache" if do_cache else "calculados agora"
+    print(f"{resultado.indexados} documentos, {n_pedacos} pedaços (vetores {origem}) em {resultado.indice}")
+    if resultado.erros:
+        print(f"{len(resultado.erros)} erro(s). Primeiro:")
+        print(json.dumps(resultado.erros[0], ensure_ascii=False, indent=2))
+        return 1
+    return 0
+
+
 def cmd_avaliar(config: Config, args: argparse.Namespace) -> int:
     es = carga.cliente(config)
     consultas = avaliacao.carregar_consultas(args.consultas)
-    resultados = avaliacao.avaliar(es, config.indice, consultas)
+    tamanho = avaliacao.TAMANHO_RUN
+    if args.modelo:
+        from leis_ingestion import embeddings, semantica
+
+        presets, preset = _presets(args)
+        codificador = embeddings.Codificador(preset)
+        vetores = codificador.consultas([c.texto for c in consultas])
+        indice = semantica.nome_indice(config.indice, preset.chave)
+        corpos = [busca.consulta_knn(v.tolist(), tamanho) for v in vetores]
+        sistema = {
+            "modelo": preset.chave,
+            "nome": preset.nome,
+            "dims": codificador.dims,
+            "chunking": {"metodo": "estrutura, caput repetido", "limites": list(presets)},
+        }
+    else:
+        indice = config.indice
+        corpos = [busca.consulta_bm25(c.texto, tamanho) for c in consultas]
+        sistema = {"modelo": "bm25"}
+    resultados = avaliacao.avaliar(es, indice, consultas, corpos)
 
     def linha(nome: str, valores: dict[str, float]) -> str:
         return f"{nome:<32} " + "  ".join(f"{n}={v:.3f}" for n, v in valores.items())
@@ -105,7 +157,12 @@ def cmd_avaliar(config: Config, args: argparse.Namespace) -> int:
             json.dumps(
                 {
                     "data": date.today().isoformat(),
-                    "indice": config.indice,
+                    # o índice de verdade, mesmo quando se consultou o alias
+                    "indice": next(iter(es.indices.get(index=indice))),
+                    **sistema,
+                    "tamanho_run": tamanho,
+                    # runs só se comparam se o gabarito era o mesmo
+                    "consultas_sha256": hashlib.sha256(args.consultas.read_bytes()).hexdigest(),
                     "media": medias,
                     "por_tipo": por_tipo,
                     "consultas": [
@@ -113,6 +170,7 @@ def cmd_avaliar(config: Config, args: argparse.Namespace) -> int:
                             "id": r.consulta.id,
                             "tipo": r.consulta.tipo,
                             "ranking": r.ranking,
+                            "scores": r.scores,
                             "metricas": r.metricas,
                         }
                         for r in resultados
@@ -148,8 +206,16 @@ def construir_parser() -> argparse.ArgumentParser:
     i.add_argument("--versao", type=int, default=1)
     i.add_argument("--recriar", action="store_true", help="apaga o índice da versão se já existir")
 
+    ix = sub.add_parser("indexar", help="JSONL → índice semântico de um modelo (pedaços + vetores)")
+    ix.add_argument("--modelo", required=True, help="chave do modelos.toml, ex.: e5-base")
+    ix.add_argument("--modelos", type=Path, default=MODELOS_PADRAO)
+    ix.add_argument("--entrada", type=Path, default=SAIDA_PADRAO)
+    ix.add_argument("--recriar", action="store_true", help="apaga o índice do modelo se já existir")
+
     a = sub.add_parser("avaliar", help="roda as consultas de avaliação e calcula as métricas")
     a.add_argument("--consultas", type=Path, default=Path("avaliacao/consultas.toml"))
+    a.add_argument("--modelo", help="avalia o índice semântico deste modelo; sem ele, o BM25")
+    a.add_argument("--modelos", type=Path, default=MODELOS_PADRAO)
     a.add_argument(
         "--saida", type=Path,
         help="grava rankings e métricas em JSON (ex.: avaliacao/resultados/v1.json)",
@@ -163,6 +229,7 @@ COMANDOS = {
     "parsear": cmd_parsear,
     "validar": cmd_validar,
     "ingerir": cmd_ingerir,
+    "indexar": cmd_indexar,
     "avaliar": cmd_avaliar,
 }
 

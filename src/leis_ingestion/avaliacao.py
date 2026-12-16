@@ -3,7 +3,10 @@
 As fórmulas ficam em metricas.py; aqui só se busca, junta e resume.
 
 Métrica principal: recall@10 (no RAG, o artigo que não foi recuperado não chega
-ao LLM). De apoio: recall@5, nDCG@10 e MRR.
+ao LLM). De apoio: recall@5, nDCG@10 e MRR. De controle: cobertura@10.
+
+O run guarda os TAMANHO_RUN primeiros (com o score), para a fusão híbrida e o
+ranx; as métricas olham só os K primeiros.
 """
 
 from __future__ import annotations
@@ -12,14 +15,17 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from typing import Any
+
 from elasticsearch import Elasticsearch
 
 from leis_ingestion import metricas
-from leis_ingestion.busca import consulta_bm25
 
 TIPOS_CONSULTA = ("literal", "parafrase", "pergunta", "tema")
 GRAUS_VALIDOS = (0, 1, 2)
 METRICA_PRINCIPAL = "recall@10"
+K = 10
+TAMANHO_RUN = 50
 
 
 @dataclass
@@ -38,7 +44,8 @@ class Consulta:
 @dataclass
 class ResultadoConsulta:
     consulta: Consulta
-    ranking: list[str]
+    ranking: list[str]  # até TAMANHO_RUN _ids, na ordem da busca
+    scores: list[float]  # o _score de cada um, na mesma ordem
     metricas: dict[str, float] = field(default_factory=dict)
 
 
@@ -60,20 +67,27 @@ def carregar_consultas(caminho: Path) -> list[Consulta]:
 
 
 def calcular(ranking: list[str], consulta: Consulta) -> dict[str, float]:
+    """Métricas nos K primeiros. O `rr` também é cortado em K (MRR@10), como na v1."""
+    topo = ranking[:K]
     return {
-        "recall@10": metricas.recall_at_k(ranking, consulta.relevantes, 10),
-        "recall@5": metricas.recall_at_k(ranking, consulta.relevantes, 5),
-        "ndcg@10": metricas.ndcg_at_k(ranking, consulta.graus, 10),
-        "rr": metricas.reciprocal_rank(ranking, consulta.relevantes),
+        "recall@10": metricas.recall_at_k(topo, consulta.relevantes, 10),
+        "recall@5": metricas.recall_at_k(topo, consulta.relevantes, 5),
+        "ndcg@10": metricas.ndcg_at_k(topo, consulta.graus, 10),
+        "rr": metricas.reciprocal_rank(topo, consulta.relevantes),
+        "cobertura@10": metricas.cobertura_at_k(topo, consulta.graus, 10),
     }
 
 
-def avaliar(es: Elasticsearch, indice: str, consultas: list[Consulta]) -> list[ResultadoConsulta]:
+def avaliar(
+    es: Elasticsearch, indice: str, consultas: list[Consulta], corpos: list[dict[str, Any]]
+) -> list[ResultadoConsulta]:
+    """Roda cada consulta com o seu corpo de busca (BM25 ou kNN, ver busca.py)."""
     resultados = []
-    for consulta in consultas:
-        resposta = es.search(index=indice, **consulta_bm25(consulta.texto, tamanho=10))
-        ranking = [hit["_id"] for hit in resposta["hits"]["hits"]]
-        resultados.append(ResultadoConsulta(consulta, ranking, calcular(ranking, consulta)))
+    for consulta, corpo in zip(consultas, corpos, strict=True):
+        hits = es.search(index=indice, **corpo)["hits"]["hits"]
+        ranking = [hit["_id"] for hit in hits]
+        scores = [hit["_score"] for hit in hits]
+        resultados.append(ResultadoConsulta(consulta, ranking, scores, calcular(ranking, consulta)))
     return resultados
 
 

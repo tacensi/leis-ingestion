@@ -117,12 +117,25 @@ def ingerir(
     raise_on_error=False entrega o resultado de cada um, e os erros ficam no
     retorno. O alias só troca se não houver erro.
     """
-    indice = nome_indice(alias, versao)
+    resultado = carregar(es, nome_indice(alias, versao), MAPPING, linhas, recriar)
+    if not resultado.erros:
+        apontar_alias(es, alias, resultado.indice)
+    return resultado
+
+
+def carregar(
+    es: Elasticsearch,
+    indice: str,
+    mapping: dict[str, Any],
+    linhas: Iterable[dict[str, Any]],
+    recriar: bool = False,
+) -> ResultadoCarga:
+    """Cria `indice` com o mapping e carrega as linhas, sem mexer em alias."""
     if es.indices.exists(index=indice):
         if not recriar:
-            raise RuntimeError(f"o índice {indice} já existe; use --recriar ou outra --versao")
+            raise RuntimeError(f"o índice {indice} já existe; use --recriar ou outro nome")
         es.indices.delete(index=indice)
-    es.indices.create(index=indice, settings=MAPPING["settings"], mappings=MAPPING["mappings"])
+    es.indices.create(index=indice, settings=mapping["settings"], mappings=mapping["mappings"])
 
     resultado = ResultadoCarga(indice=indice)
     for ok, item in helpers.streaming_bulk(
@@ -133,9 +146,6 @@ def ingerir(
         else:
             resultado.erros.append(item)
     es.indices.refresh(index=indice)
-
-    if not resultado.erros:
-        apontar_alias(es, alias, indice)
     return resultado
 
 

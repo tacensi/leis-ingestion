@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from leis_ingestion.metricas import ndcg_at_k, recall_at_k, reciprocal_rank
+from leis_ingestion.metricas import cobertura_at_k, ndcg_at_k, recall_at_k, reciprocal_rank
 
 # --- recall_at_k ---------------------------------------------------------------
 
@@ -88,3 +88,15 @@ def test_ndcg_sem_relevantes_e_erro():
         ndcg_at_k(["a"], {}, k=10)
     with pytest.raises(ValueError):
         ndcg_at_k(["a"], {"a": 0}, k=10)
+
+
+# --- cobertura_at_k ------------------------------------------------------------
+
+
+def test_cobertura_conta_julgados_de_qualquer_grau():
+    graus = {"a": 2, "b": 0}
+    assert cobertura_at_k(["a", "x", "b", "y"], graus, k=4) == pytest.approx(0.5)
+
+
+def test_cobertura_posicao_vazia_nao_conta():
+    assert cobertura_at_k(["a"], {"a": 1}, k=10) == pytest.approx(0.1)

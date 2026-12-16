@@ -141,6 +141,6 @@ def test_relevantes_sao_os_de_grau_1_ou_mais():
 def test_cli_tem_os_comandos():
     from leis_ingestion.cli import COMANDOS, construir_parser
 
-    assert set(COMANDOS) == {"baixar", "verificar-fontes", "parsear", "validar", "ingerir", "avaliar"}
+    assert set(COMANDOS) == {"baixar", "verificar-fontes", "parsear", "validar", "ingerir", "indexar", "avaliar"}
     assert construir_parser().parse_args(["ingerir", "--versao", "2"]).versao == 2
     assert isinstance(construir_parser().parse_args(["parsear"]).saida, Path)

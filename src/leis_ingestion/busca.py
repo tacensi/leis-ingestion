@@ -1,4 +1,7 @@
-"""Consultas de busca. A v1 é só BM25; a v2 acrescenta a semântica aqui."""
+"""Consultas de busca: BM25 (linha de base) e kNN nos índices semânticos.
+
+Cada função devolve os argumentos de `es.search(index=..., **corpo)`.
+"""
 
 from __future__ import annotations
 
@@ -20,4 +23,24 @@ def consulta_bm25(texto: str, tamanho: int = 10) -> dict[str, Any]:
                 "type": "best_fields",
             }
         },
+    }
+
+
+def consulta_knn(vetor: list[float], tamanho: int = 10) -> dict[str, Any]:
+    """kNN nos pedaços; cada artigo vale a nota do seu melhor pedaço.
+
+    Como `pedacos` é nested, o ES agrupa os pedaços por artigo e devolve
+    `tamanho` artigos distintos. Com o índice "flat" a busca é exata, e
+    `num_candidates` só precisa ser ≥ k.
+    """
+    return {
+        "size": tamanho,
+        "knn": {
+            "field": "pedacos.vetor",
+            "query_vector": vetor,
+            "k": tamanho,
+            "num_candidates": max(100, tamanho),
+        },
+        # Os vetores são grandes e não interessam no resultado.
+        "source": {"excludes": ["pedacos.vetor"]},
     }

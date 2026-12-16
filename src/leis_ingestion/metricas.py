@@ -76,3 +76,14 @@ def ndcg_at_k(ranking: list[str], graus: dict[str, int], k: int) -> float:
     idcg = sum(grau * _desconto(i) for i, grau in enumerate(ideais[:k], start=1))
 
     return dcg / idcg
+
+
+def cobertura_at_k(ranking: list[str], graus: dict[str, int], k: int) -> float:
+    """Fração das k posições ocupadas por documentos julgados (qualquer grau).
+
+    Não é métrica de relevância: é controle do gabarito. Documento sem nota conta
+    como irrelevante nas outras métricas; cobertura baixa avisa que o sistema
+    trouxe muito documento que ninguém olhou, e o recall dele está subestimado.
+    Divide por k, não pelo tamanho do ranking: posição vazia não é coberta.
+    """
+    return sum(1 for doc in ranking[:k] if doc in graus) / k
