@@ -1,0 +1,49 @@
+# Modelos de embedding da v2 (busca semântica).
+#
+# Cada modelo vira um índice próprio e um cache de vetores em
+# dados/vetores/<chave>.npy. A chave da seção ([modelos.<chave>]) é o que se passa
+# em `--modelo`. As dimensões não ficam aqui: vêm do modelo carregado e geram o
+# mapping do `dense_vector`.
+#
+# Campos:
+#   nome               id no Hugging Face, baixado pelo sentence-transformers
+#   max_tokens         limite de entrada que o código impõe ao modelo (sobrescreve
+#                      o max_seq_length da configuração dele); o chunking usa o
+#                      MENOR entre os modelos, para que todos recebam os mesmos pedaços
+#   prefixo_consulta   texto colado antes de cada consulta
+#   prefixo_documento  texto colado antes de cada pedaço de artigo
+#
+# Prefixo vazio quer dizer que o modelo não usa. Mudar um prefixo muda os vetores;
+# o cache guarda uma assinatura do preset e dos textos e se refaz sozinho.
+
+[modelos.e5-base]
+nome = "intfloat/multilingual-e5-base"
+max_tokens = 512
+# O E5 foi treinado com esses prefixos; sem eles a qualidade cai.
+prefixo_consulta = "query: "
+prefixo_documento = "passage: "
+
+[modelos.bge-m3]
+nome = "BAAI/bge-m3"
+max_tokens = 8192
+# Para a busca densa, o BGE-M3 dispensa prefixos.
+prefixo_consulta = ""
+prefixo_documento = ""
+
+[modelos.qwen3-06b]
+nome = "Qwen/Qwen3-Embedding-0.6B"
+max_tokens = 32768
+# O Qwen3 recebe uma instrução de tarefa só na consulta. Os autores recomendam
+# escrever a instrução em inglês, mesmo com consultas em outra língua.
+prefixo_consulta = "Instruct: Given a question about the Brazilian Constitution, retrieve the articles that answer it\nQuery:"
+prefixo_documento = ""
+
+[modelos.bertimbau-large]
+nome = "rufimelo/Legal-BERTimbau-sts-large"
+max_tokens = 512
+# Treinado para similaridade entre frases (STS), não para pergunta e resposta:
+# pode ir mal em consultas do tipo `pergunta`. A configuração dele corta em 75
+# tokens, porque foi ajustado com frases curtas; forçamos 512, o limite da
+# arquitetura BERT, para receber os mesmos pedaços que os outros.
+prefixo_consulta = ""
+prefixo_documento = ""

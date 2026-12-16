@@ -21,6 +21,15 @@ uv run leis-ingestion avaliar   # métricas das consultas de avaliacao/consultas
 
 Testes: `uv run pytest`. Os testes do gabarito da CF (`-m dados`) precisam da fonte baixada antes (`uv run leis-ingestion baixar`).
 
+### GPU e NixOS (busca semântica)
+
+Os modelos de embedding ([modelos.toml](modelos.toml)) rodam localmente com PyTorch, na GPU se houver uma NVIDIA, e na CPU, mais devagar, se não houver. No NixOS, o PyTorch do PyPI não encontra o `libstdc++` nem o driver; o [.envrc](.envrc) ajusta o `LD_LIBRARY_PATH` e precisa do [direnv](https://direnv.net/) e do nix-ld (`programs.nix-ld.enable = true;`):
+
+```sh
+direnv allow                    # uma vez, na pasta do projeto
+uv run python -c "import torch; print(torch.cuda.is_available())"
+```
+
 ## Como funciona
 
 ```
