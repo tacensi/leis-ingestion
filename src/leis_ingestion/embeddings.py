@@ -61,14 +61,18 @@ class Codificador:
         # `prompt` cola o prefixo antes de cada texto. `normalize_embeddings`
         # deixa cada vetor com comprimento 1: aí cosseno e produto escalar dão
         # o mesmo resultado, e o ES pode usar o mais rápido.
-        return self.modelo.encode(
+        vetores = self.modelo.encode(
             textos,
             prompt=prefixo or None,
             batch_size=lote,
             normalize_embeddings=True,
             convert_to_numpy=True,
             show_progress_bar=len(textos) > 100,
-        )
+        ).astype(np.float32)
+        # Normaliza de novo em float32: o Qwen roda em bfloat16, e a normalização
+        # feita lá dentro sai com comprimento entre 0,998 e 1,004, que o ES recusa.
+        # keepdims=True mantém a norma como coluna (n, 1), para dividir cada linha.
+        return vetores / np.linalg.norm(vetores, axis=1, keepdims=True)
 
     def consultas(self, textos: list[str]) -> np.ndarray:
         return self._codificar(textos, self.preset.prefixo_consulta, lote=32)

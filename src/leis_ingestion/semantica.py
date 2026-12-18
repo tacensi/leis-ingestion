@@ -61,8 +61,16 @@ class Pedacos:
 
 
 def dividir_todos(linhas: list[dict[str, Any]], limites: list[Limite]) -> Pedacos:
+    """Pedaços de todos os artigos, menos os revogados e os de texto vazio.
+
+    Esses ficam no índice sem pedaços, e a kNN nunca os devolve. O vetor de um
+    texto vazio fica "no meio" de tudo: no bge-m3, os 12 revogados vazios
+    ocupavam 70% do top 10 das consultas.
+    """
     textos, dono = [], []
     for i, linha in enumerate(linhas):
+        if linha["revogado"] or not linha["texto"].strip():
+            continue
         for texto in dividir(linha["texto"], limites):
             textos.append(texto)
             dono.append(i)
